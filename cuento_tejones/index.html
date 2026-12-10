@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La casa de la grieta abierta — Cuento Ilustrado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #e8cfa8;
+      --sky-mid: #f3dfc1;
+      --sky-bot: #faeed7;
+      --accent-color: #8c4a12;
+      --text-color: #1f1812;
+      --bubble-bg: rgba(224, 242, 254, 0.78);
+      --bubble-border: #0284c7;
+      --hover-bg: rgba(255, 255, 255, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Lora', Georgia, serif;
+      color: var(--text-color);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      transition: color 1s ease;
+    }
+    .sky-backdrop {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 46%;
+      z-index: 0;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      transition: background 1.3s ease;
+    }
+    .art-stage {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: 54%;
+      z-index: 1;
+      background: #141824;
+      overflow: hidden;
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
+    }
+    .art-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 1.1s ease-in-out, transform 6s ease-out;
+    }
+    .art-slide.active { opacity: 1; transform: scale(1); }
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 46%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 26px;
+      background: rgba(255, 252, 246, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .scene-nav { display: flex; align-items: center; gap: 6px; }
+    .scene-nav span {
+      font-size: 0.78rem; font-weight: 700; color: var(--accent-color);
+      margin-right: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .scene-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--accent-color);
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--accent-color); font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; transition: all 0.3s ease;
+    }
+    .scene-btn.active, .scene-btn:hover { background: var(--accent-color); color: #fff; }
+    .btn-voice {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-color); color: #fffdf9; border: none;
+      padding: 8px 18px; border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-voice:hover { transform: scale(1.03); }
+    .story-column {
+      position: relative; z-index: 10; width: 46%;
+      padding: 94px 38px 160px 42px;
+    }
+    .book-header { margin-bottom: 24px; }
+    .book-header h1 {
+      font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+      line-height: 1.24; font-weight: 600; color: var(--text-color);
+      padding: 12px 18px; border-radius: 16px; border-left: 4px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.3s ease;
+    }
+    .scene-block { margin-bottom: 10vh; scroll-margin-top: 90px; }
+    .scene-block:last-child { margin-bottom: 8vh; }
+    .read-para {
+      font-size: 1.32rem; line-height: 1.9; margin-bottom: 18px;
+      padding: 14px 18px; border-radius: 16px; border-left: 4px solid transparent;
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+    .read-para:hover, .book-header h1:hover { background: var(--hover-bg); }
+    .reading-active {
+      background: var(--bubble-bg) !important;
+      border-left: 4px solid var(--bubble-border) !important;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.15);
+      transform: translateX(4px);
+    }
+    .drop-cap::first-letter {
+      float: left; font-size: 3.8rem; line-height: 0.84;
+      padding-right: 12px; padding-top: 5px; font-weight: 600;
+      color: var(--accent-color);
+    }
+    .moral-box {
+      margin-top: 24px; padding: 16px 20px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.24);
+      border-left: 4px solid var(--accent-color);
+    }
+    .moral-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent-color); margin-bottom: 6px;
+    }
+
+    /* === DISENO EXCLUSIVO PARA CELULARES (9:16 EN DOS MITADES LIMPIAS) === */
+    @media (max-width: 900px) {
+      html, body {
+        height: 100%;
+        overflow: hidden;
+      }
+      .top-bar {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        width: 100%;
+        height: 54px;
+        padding: 8px 12px;
+        z-index: 100;
+        background: rgba(255, 252, 246, 0.88);
+      }
+      .scene-nav { gap: 4px; }
+      .scene-nav span { display: none; }
+      .scene-btn {
+        width: 26px; height: 26px; font-size: 0.78rem;
+      }
+      .btn-voice {
+        padding: 7px 13px;
+        font-size: 0.8rem;
+        gap: 6px;
+      }
+      .art-stage {
+        position: fixed;
+        top: 54px;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: 100%;
+        height: 41dvh;
+        z-index: 50;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      }
+      .sky-backdrop {
+        position: fixed;
+        top: calc(54px + 41dvh);
+        left: 0; right: 0; bottom: 0;
+        width: 100%;
+        z-index: 1;
+      }
+      .story-column {
+        position: fixed;
+        top: calc(54px + 41dvh);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        z-index: 10;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 20px 18px 80px 18px;
+      }
+      .book-header { margin-bottom: 14px; }
+      .book-header h1 { font-size: 1.55rem; padding: 8px 12px; }
+      .scene-block { margin-bottom: 36px; scroll-margin-top: 16px; }
+      .read-para { font-size: 1.12rem; line-height: 1.75; padding: 12px 14px; margin-bottom: 14px; }
+      .drop-cap::first-letter { font-size: 3.1rem; padding-right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" id="skyBackdrop"></div>
+  <div class="art-stage">
+    <img class="art-slide active" id="bg-1" data-n="1" alt="Escena 1" />
+    <img class="art-slide" id="bg-2" data-n="2" alt="Escena 2" />
+    <img class="art-slide" id="bg-3" data-n="3" alt="Escena 3" />
+    <img class="art-slide" id="bg-4" data-n="4" alt="Escena 4" />
+    <img class="art-slide" id="bg-5" data-n="5" alt="Escena 5" />
+  </div>
+
+  <header class="top-bar">
+    <div class="scene-nav">
+      <span>Escenas:</span>
+      <button class="scene-btn active" id="btn-1" onclick="goToScene(1)">1</button>
+      <button class="scene-btn" id="btn-2" onclick="goToScene(2)">2</button>
+      <button class="scene-btn" id="btn-3" onclick="goToScene(3)">3</button>
+      <button class="scene-btn" id="btn-4" onclick="goToScene(4)">4</button>
+      <button class="scene-btn" id="btn-5" onclick="goToScene(5)">5</button>
+    </div>
+    <button class="btn-voice" onclick="toggleAudio()">
+      <span id="playIcon">▶</span>
+      <span id="playLabel">Escuchar cuento</span>
+    </button>
+  </header>
+
+  <audio id="cuentoAudio" src="audio.mp3" preload="auto"></audio>
+
+  <main class="story-column" id="storyText">
+    <header class="book-header">
+      <h1 class="sync-item" data-scene="1">La casa de la grieta abierta</h1>
+    </header>
+
+    <article class="scene-block" id="sec-1" data-scene="1"
+      data-top="#e8cfa8" data-mid="#f3dfc1" data-bot="#faeed7"
+      data-accent="#8c4a12" data-text="#1f1812"
+      data-bubble="rgba(224, 242, 254, 0.78)" data-border="#0284c7">
+      <p class="read-para drop-cap sync-item" data-scene="1">En el fondo de un huerto viejo, bajo losas de piedra que los hombres llamaban suelo, vivía una próspera comunidad de tejones. Era una madriguera robusta: tenía despensas bien surtidas, raíces tejidas como columnas y una gran puerta de madera resinosa que los abuelos habían levantado para abrigar a la familia de los inviernos crudos.</p>
+    </article>
+
+    <article class="scene-block" id="sec-2" data-scene="2"
+      data-top="#c6d6e6" data-mid="#dfe7ef" data-bot="#f0ebe1"
+      data-accent="#315275" data-text="#1a222d"
+      data-bubble="rgba(255, 255, 255, 0.74)" data-border="#0284c7">
+      <p class="read-para sync-item" data-scene="2">Pero los más jóvenes de la casa, especialmente un joven tejón llamado Cripto, se habían vuelto ciegos a lo evidente.</p>
+      <p class="read-para sync-item" data-scene="2">Cada vez que Cripto salía a buscar frutos, dejaba la puerta principal abierta de par en par, permitiendo que el viento helado de la noche entrara a sacudir las camas de todos. Cuando terminaba de comer los arándanos dulces, dejaba los restos tirados en medio del pasillo principal, y si una rama espinosa bloqueaba el paso o un trozo de corteza sucia estorbaba en el suelo, la pisaba con desdén murmurando: —Que lo mueva otro. Para eso están los viejos. ¿Acaso es mi culpa que el suelo esté desordenado?</p>
+    </article>
+
+    <article class="scene-block" id="sec-3" data-scene="3"
+      data-top="#d5d2dc" data-mid="#eadbc8" data-bot="#f6ead7"
+      data-accent="#754922" data-text="#211a14"
+      data-bubble="rgba(224, 242, 254, 0.78)" data-border="#0284c7">
+      <p class="read-para sync-item" data-scene="3">Un día, el viejo tejón sabio, que tenía el lomo plateado por los años y los ojos llenos de horizontes, lo llamó aparte y le dijo con voz serena: —Cripto, te pasas la vida habitando esta casa, pero actúas como si fueras un extraño que espera el tren en una estación ajena. Quien no cuida la puerta de su refugio, invita a la intemperie; quien deja la basura donde pisa, convierte su propio nido en un basurero.</p>
+      <p class="read-para sync-item" data-scene="3">Cripto se encogió de hombros, riendo con soberbia. —¿Y qué importa? La madriguera es grande y siempre habrá alguien que limpie mis huellas.</p>
+    </article>
+
+    <article class="scene-block" id="sec-4" data-scene="4"
+      data-top="#b5c4d6" data-mid="#cfdbe8" data-bot="#e2eaf2"
+      data-accent="#26466b" data-text="#15202e"
+      data-bubble="rgba(255, 255, 255, 0.76)" data-border="#2563eb">
+      <p class="read-para sync-item" data-scene="4">Esa misma tarde, una tormenta feroz se desató sobre el bosque. El viento soplaba con furia de lobo hambriento. Cripto, cansado de jugar, regresó corriendo a la madriguera buscando calor. Pero al llegar, se dio cuenta de algo terrible: la puerta principal, que él había dejado mal cerrada por la mañana, se había desencajado por completo con la fuerza del viento. La lluvia había entrado a raudales, inundando las despensas, arruinando las camas de hojas secas y convirtiendo el suelo en un lodazal helado.</p>
+      <p class="read-para sync-item" data-scene="4">Los demás tejones intentaban salvar lo poco que quedaba, tiritando de frío. Nadie lo regañó; nadie le gritó. Simplemente lo miraron con una profunda y silenciosa tristeza.</p>
+      <p class="read-para sync-item" data-scene="4">Cripto se quedó parado en medio del lodo, con las patas frías. En ese instante, comprendió la lección del viejo sabio. Comprendió que una casa no es un espacio físico que se mantiene en pie solo por milagro, sino un tejido frágil sostenido por las manos de todos. Si uno descuida la puerta, todos sufren la intemperie; si uno deja la basura en el suelo, ensucia el esfuerzo de quienes lo aman.</p>
+    </article>
+
+    <article class="scene-block" id="sec-5" data-scene="5"
+      data-top="#e5c89e" data-mid="#f3dcb8" data-bot="#fbf0dc"
+      data-accent="#8c480e" data-text="#1e1710"
+      data-bubble="rgba(224, 242, 254, 0.78)" data-border="#0284c7">
+      <p class="read-para sync-item" data-scene="5">Con los ojos anegados en lágrimas —las primeras verdaderas de su vida—, Cripto se agachó. Tomó una escoba de ramas secas, comenzó a barrer el lodo con sus propias garras, secó el suelo y, por primera vez, cerró la puerta de la madriguera con ambas manos, asegurándola con firmeza.</p>
+      <p class="read-para sync-item" data-scene="5">Desde aquel día, Cripto entendió que pertenecer a un hogar no es un derecho de nacimiento que te otorga sirvientes, sino un compromiso sagrado de cuidado. Porque lo que no se cuida con las propias manos, termina por perderse en el viento.</p>
+
+      <div class="moral-box">
+        <div class="moral-title">Moraleja ética</div>
+        <p class="read-para sync-item" data-scene="5">El verdadero sentido de pertenencia en el hogar nace cuando comprendemos que cada detalle de orden, limpieza y protección no es una carga impuesta por los padres, sino la prueba más clara de que amamos el lugar que habitamos y respetamos a quienes lo sostienen con su sacrificio. Quien no cuida su casa, termina destruyendo su propio refugio.</p>
+      </div>
+    </article>
+  </main>
+
+  <script src="tiempos.js"></script>
+  <script>
+    // Autodetector de extensiones de imagenes
+    document.querySelectorAll('.art-slide').forEach(img => {
+      const n = img.getAttribute('data-n');
+      const rutas = [`escena${n}.jpg`, `escena${n}.jpg.jpg`, `escena${n}.jpeg`, `escena${n}.png`];
+      let idx = 0;
+      function probarSiguiente() {
+        if (idx >= rutas.length) return;
+        img.src = rutas[idx++];
+      }
+      img.onerror = probarSiguiente;
+      probarSiguiente();
+    });
+
+    const scenes = document.querySelectorAll('.scene-block');
+    const slides = document.querySelectorAll('.art-slide');
+    const btns = document.querySelectorAll('.scene-btn');
+    const skyBackdrop = document.getElementById('skyBackdrop');
+    const storyColumn = document.getElementById('storyText');
+    const root = document.documentElement;
+    const audio = document.getElementById('cuentoAudio');
+    const syncItems = Array.from(document.querySelectorAll('.sync-item'));
+    const playIcon = document.getElementById('playIcon');
+    const playLabel = document.getElementById('playLabel');
+    let activeIdx = -1;
+
+    function activateScene(num) {
+      const el = document.getElementById('sec-' + num);
+      if (!el) return;
+      slides.forEach(s => s.classList.remove('active'));
+      btns.forEach(b => b.classList.remove('active'));
+      const activeSlide = document.getElementById('bg-' + num);
+      const activeBtn = document.getElementById('btn-' + num);
+      if (activeSlide) activeSlide.classList.add('active');
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const top = el.getAttribute('data-top');
+      const mid = el.getAttribute('data-mid');
+      const bot = el.getAttribute('data-bot');
+      root.style.setProperty('--sky-top', top);
+      root.style.setProperty('--sky-mid', mid);
+      root.style.setProperty('--sky-bot', bot);
+      root.style.setProperty('--accent-color', el.getAttribute('data-accent'));
+      root.style.setProperty('--text-color', el.getAttribute('data-text'));
+      root.style.setProperty('--bubble-bg', el.getAttribute('data-bubble'));
+      root.style.setProperty('--bubble-border', el.getAttribute('data-border'));
+      skyBackdrop.style.background = 'linear-gradient(180deg, ' + top + ' 0%, ' + mid + ' 52%, ' + bot + ' 100%)';
+    }
+
+    function goToScene(num) {
+      activateScene(num);
+      const el = document.getElementById('sec-' + num);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const isMobile = window.matchMedia('(max-width: 900px)').matches;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && audio.paused) {
+          activateScene(entry.target.getAttribute('data-scene'));
+        }
+      });
+    }, {
+      root: isMobile ? storyColumn : null,
+      rootMargin: '-20% 0px -35% 0px',
+      threshold: 0.1
+    });
+
+    scenes.forEach(scene => observer.observe(scene));
+
+    function highlightItem(idx) {
+      if (idx === activeIdx) return;
+      activeIdx = idx;
+      syncItems.forEach(el => el.classList.remove('reading-active'));
+      if (idx >= 0 && idx < syncItems.length) {
+        const el = syncItems[idx];
+        el.classList.add('reading-active');
+        const sceneNum = el.getAttribute('data-scene');
+        if (sceneNum) activateScene(sceneNum);
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    syncItems.forEach((el, idx) => {
+      el.addEventListener('click', () => {
+        const tiempos = window.TIEMPOS_CUENTO || [];
+        if (tiempos[idx]) {
+          audio.currentTime = tiempos[idx].inicio + 0.02;
+          highlightItem(idx);
+          audio.play();
+        }
+      });
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const tiempos = window.TIEMPOS_CUENTO || [];
+      const t = audio.currentTime;
+      for (let i = 0; i < tiempos.length; i++) {
+        if (t >= tiempos[i].inicio && t < tiempos[i].fin) {
+          highlightItem(i);
+          break;
+        }
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      playIcon.textContent = '❚❚';
+      playLabel.textContent = 'Pausar';
+    });
+
+    audio.addEventListener('pause', () => {
+      playIcon.textContent = '▶';
+      playLabel.textContent = audio.currentTime > 0 && !audio.ended ? 'Continuar' : 'Escuchar cuento';
+    });
+
+    audio.addEventListener('ended', () => {
+      highlightItem(-1);
+      playIcon.textContent = '▶';
+      playLabel.textContent = 'Escuchar de nuevo';
+    });
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+  </script>
+</body>
+</html>

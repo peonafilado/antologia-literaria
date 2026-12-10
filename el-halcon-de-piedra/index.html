@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El halcón que se volvió de piedra — Lectura Ilustrada</title>
+
+    <meta property="og:title" content="El halcón que se volvió de piedra">
+    <meta property="og:description" content="Fábula ilustrada para leer y escuchar: buenos hábitos frente a las pantallas.">
+    <meta property="og:image" content="portada.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="./index.html">
+
+    <style>
+        :root {
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --primary: #c2410c;
+            --primary-hover: #9a3412;
+            --accent: #d97706;
+            --text-dark: #1e293b;
+            --bubble-bg: rgba(255, 255, 255, 0.88);
+            --bubble-active: rgba(224, 242, 254, 0.96);
+            --bubble-border: #0284c7;
+            --bg-tint: rgba(255, 251, 235, 0.84);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #fffbeb;
+        }
+
+        /* Reflejo tenue y elegante de la escena activa en el fondo de lectura */
+        .bg-reflection {
+            position: fixed;
+            inset: 0;
+            background-image: url("portada.jpg");
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) saturate(1.15);
+            transform: scale(1.08);
+            opacity: 0.22;
+            z-index: 0;
+            pointer-events: none;
+            transition: background-image 0.45s ease;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-tint);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #7c2d12;
+        }
+
+        .brand p {
+            font-size: 0.78rem;
+            color: #475569;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        button.secondary {
+            background: #334155;
+        }
+
+        button.secondary:hover:not(:disabled) {
+            background: #1e293b;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 60px);
+            overflow: hidden;
+        }
+
+        /* Lectura con burbujas a la izquierda (46%) */
+        .text-panel {
+            width: 46%;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth;
+        }
+
+        .dedication {
+            background: rgba(255, 255, 255, 0.85);
+            border-left: 4px solid var(--accent);
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: #451a03;
+        }
+
+        .read-para {
+            background: var(--bubble-bg);
+            color: var(--text-dark);
+            border: 2px solid rgba(148, 163, 184, 0.35);
+            border-radius: 16px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        .read-para:hover {
+            background: rgba(255, 255, 255, 0.97);
+            border-color: rgba(2, 132, 199, 0.5);
+        }
+
+        /* Burbuja activa de lectura */
+        .read-para.reading-active {
+            background: var(--bubble-active);
+            color: #0f172a;
+            border-color: var(--bubble-border);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+            transform: translateX(3px);
+        }
+
+        .scene-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            background: #ffedd5;
+            color: #9a3412;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+        }
+
+        .read-para.reading-active .scene-badge {
+            background: #bae6fd;
+            color: #0369a1;
+        }
+
+        .actor-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+            margin-left: 6px;
+        }
+
+        .para-text {
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .moral-box {
+            background: rgba(255, 247, 237, 0.94);
+            color: #7c2d12;
+            border: 2px dashed #ea580c;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        /* Ilustración separada a la derecha (54%) */
+        .art-stage {
+            width: 54%;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .art-wrapper {
+            width: 100%;
+            max-width: 920px;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background: #020617;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .art-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .art-img.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        /* Vista móvil / vertical (9:16): imagen arriba ~40%, lectura limpia debajo sin tapar */
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                padding: 8px 12px;
+            }
+
+            .brand h1 { font-size: 1rem; }
+            .brand p { display: none; }
+
+            button {
+                padding: 6px 10px;
+                font-size: 0.78rem;
+            }
+
+            .main-container {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+
+            .art-stage {
+                position: sticky;
+                top: 46px;
+                z-index: 15;
+                width: 100%;
+                height: 40vh;
+                min-height: 190px;
+                max-height: 320px;
+                padding: 8px 12px;
+                background: rgba(15, 23, 42, 0.96);
+                border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+            }
+
+            .art-wrapper {
+                width: auto;
+                height: 100%;
+                max-width: 100%;
+                aspect-ratio: 16 / 9;
+                border-radius: 10px;
+            }
+
+            .text-panel {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+                padding: 14px 12px 40px;
+                gap: 12px;
+            }
+
+            .para-text {
+                font-size: 0.96rem;
+                line-height: 1.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-reflection" id="bgReflection"></div>
+    <div class="bg-overlay"></div>
+
+    <header>
+        <div class="brand">
+            <h1>El halcón que se volvió de piedra</h1>
+            <p>Fábula sobre los buenos hábitos • Lectura y audio</p>
+        </div>
+        <div class="controls">
+            <button id="btnPrev" class="secondary" onclick="prevScene()">◀ Ant.</button>
+            <button id="btnPlay" onclick="togglePlay()">▶ Leer</button>
+            <button id="btnNext" class="secondary" onclick="nextScene()">Sig. ▶</button>
+            <button id="btnAutoplay" class="secondary" onclick="toggleAutoplay()">Auto: ON</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="text-panel" id="textPanel">
+            <div class="dedication">
+                Para todos los Kael del mundo: los que alguna vez se quedaron mirando una pantalla hasta que se les olvidó cómo era el cielo real. Este cuento es para ustedes. Y para sus madres, que no se rindieron.
+            </div>
+
+            <div class="read-para" id="p1" onclick="jumpToScene(1)">
+                <span class="scene-badge">Escena 1</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Había una vez, en lo más alto de los Riscos del Viento, un joven halcón llamado Kael. Tenía las alas más rápidas de toda su camada y soñaba con ser el primero en hacer el legendario giro del relámpago sobre el cañón.</p>
+            </div>
+
+            <div class="read-para" id="p2" onclick="jumpToScene(2)">
+                <span class="scene-badge">Escena 2</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Pero una tarde de lluvia, husmeando en una grieta oscura, Kael encontró algo que le robó el aliento: un cristal azul y violeta que brillaba como magia viva. Al acercarse, el cristal proyectaba mundos increíbles, carreras contra dragones de fuego y coronas de oro que podías ganar sin despeinarte una sola pluma.</p>
+            </div>
+
+            <div class="read-para" id="p3" onclick="jumpToScene(3)">
+                <span class="scene-badge">Escena 3</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Kael se quedó hipnotizado. Primero fue solo un ratito. Luego dos horas. Después cinco, ocho, diez horas seguidas sin parpadear, con el reflejo neón bailándole en los ojos. Afuera salía el sol, rugía el viento y pasaban las bandadas… pero Kael ya ni se acordaba de qué color era el cielo real.</p>
+            </div>
+
+            <div class="read-para" id="p4" onclick="jumpToScene(4)">
+                <span class="scene-badge">Escena 4</span><span class="actor-tag">[Bruno]</span>
+                <p class="para-text">—¡Kael, apurate, hermano! ¡Hoy el viento del norte está brutal! Todos vamos a cruzar el cañón y a intentar el giro del relámpago. ¡Vení!</p>
+            </div>
+
+            <div class="read-para" id="p5" onclick="jumpToScene(5)">
+                <span class="scene-badge">Escena 5</span><span class="actor-tag">[Kael]</span>
+                <p class="para-text">—¡Shhh, Bruno, no me desconcentrés! —le contestó Kael sin siquiera voltear a verlo, encorvado frente al resplandor—. ¡Ya casi rompo el récord del nivel cien! Aquí adentro soy leyenda… ¿para qué voy a salir a pasar frío y cansarme allá afuera?</p>
+            </div>
+
+            <div class="read-para" id="p6" onclick="jumpToScene(6)">
+                <span class="scene-badge">Escena 6</span><span class="actor-tag">[Cuervo]</span>
+                <p class="para-text">—Dejalo quieto, Bruno. Un halcón pegado a esa piedrita brillante es música para nosotros. Sin fuerza en las alas, sin aire en el pecho… ¡el rey del cielo se nos está volviendo un juguete fácil!</p>
+            </div>
+
+            <div class="read-para" id="p7" onclick="jumpToScene(7)">
+                <span class="scene-badge">Escena 7</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Pero el cielo no perdona a los que se duermen. Una tarde, una tormenta furiosa golpeó el risco sin aviso. Un trueno reventó como un latigazo y la roca donde Kael estaba posado tembló, se partió con un ¡CRAC! aterrador y se desplomó hacia el abismo.</p>
+            </div>
+
+            <div class="read-para" id="p8" onclick="jumpToScene(8)">
+                <span class="scene-badge">Escena 8</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">El corazón de Kael se detuvo en seco. Saltó al vacío y abrió las alas por instinto… ¡pero sus alas pesaban como plomo mojado! Tenía los músculos entumecidos y la cabeza envuelta en una niebla espesa. Intentó aletear con desesperación, dio vueltas sin control y se estrelló con fuerza contra el barro del fondo.</p>
+            </div>
+
+            <div class="read-para" id="p9" onclick="jumpToScene(9)">
+                <span class="scene-badge">Escena 9</span><span class="actor-tag">[Cuervo]</span>
+                <p class="para-text">—¿Y tus poderes, campeón del nivel cien? A ver si tus lucecitas de colores te sacan del lodo.</p>
+            </div>
+
+            <div class="read-para" id="p10" onclick="jumpToScene(10)">
+                <span class="scene-badge">Escena 10</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Kael sintió un nudo de rabia y vergüenza en la garganta. No podía levantar la cabeza del barro. Cerró los ojos, deseando desaparecer… cuando un silbido feroz partió el aire como un rayo. ¡FUUUUSH! Su madre cayó en picada entre ambos, abrió sus alas enormes como un escudo y espantó al cuervo de un solo golpe de viento.</p>
+            </div>
+
+            <div class="read-para" id="p11" onclick="jumpToScene(11)">
+                <span class="scene-badge">Escena 11</span><span class="actor-tag">[Madre]</span>
+                <p class="para-text">—Se acabó la cueva, Kael. Mañana, antes de que salga el sol, vos y yo vamos a despertar esas alas. Sin excusas. Todos los días.</p>
+            </div>
+
+            <div class="read-para" id="p12" onclick="jumpToScene(12)">
+                <span class="scene-badge">Escena 12</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">La primera semana fue una guerra. El aire de la madrugada cortaba como hielo, los hombros le ardían y sus pulmones le rogaban que se rindiera. Cada mañana, desde la grieta oscura, el cristal parecía susurrarle: "Volvé, Kael… aquí adentro es más fácil." Pero Kael apretaba el pico y saltaba igual, ala con ala junto a su madre. Día diez. Día treinta. Día sesenta. Poco a poco, la niebla desapareció de su cabeza, sus plumas volvieron a sonar como acero y su pecho se llenó de un fuego nuevo que ninguna luz falsa le había dado jamás.</p>
+            </div>
+
+            <div class="read-para" id="p13" onclick="jumpToScene(13)">
+                <span class="scene-badge">Escena 13</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Cuando llegó el gran vendaval de invierno, Kael no corrió a esconderse. Se lanzó desde la punta del risco, atrapó la ráfaga más salvaje y ejecutó un giro del relámpago perfecto junto a Bruno, que gritaba de pura alegría entre las nubes. Abajo, el cuervo se quedó mudo. Y allá en la grieta, el famoso cristal se veía más pequeño que un grano de polvo.</p>
+            </div>
+
+            <div class="moral-box" id="p14" onclick="jumpToScene(14)">
+                <span class="scene-badge">AXIOMA FINAL</span>
+                <p class="para-text">Lo que hacés todos los días decide quién sos: o entrenás tus alas para volar de verdad, o te volvés de piedra frente a una luz falsa.</p>
+            </div>
+        </div>
+
+        <div class="art-stage">
+            <div class="art-wrapper">
+                <img src="portada.jpg" id="img0" class="art-img active" alt="Portada">
+                <img src="escena1.jpg" id="img1" class="art-img" alt="Escena 1">
+                <img src="escena2.jpg" id="img2" class="art-img" alt="Escena 2">
+                <img src="escena3.jpg" id="img3" class="art-img" alt="Escena 3">
+                <img src="escena4.jpg" id="img4" class="art-img" alt="Escena 4">
+                <img src="escena5.jpg" id="img5" class="art-img" alt="Escena 5">
+                <img src="escena6.jpg" id="img6" class="art-img" alt="Escena 6">
+                <img src="escena7.jpg" id="img7" class="art-img" alt="Escena 7">
+                <img src="escena8.jpg" id="img8" class="art-img" alt="Escena 8">
+                <img src="escena9.jpg" id="img9" class="art-img" alt="Escena 9">
+                <img src="escena10.jpg" id="img10" class="art-img" alt="Escena 10">
+                <img src="escena11.jpg" id="img11" class="art-img" alt="Escena 11">
+                <img src="escena12.jpg" id="img12" class="art-img" alt="Escena 12">
+                <img src="escena13.jpg" id="img13" class="art-img" alt="Escena 13">
+                <img src="escena14.jpg" id="img14" class="art-img" alt="Escena 14">
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" onended="onAudioEnded()"></audio>
+
+    <script>
+        let currentScene = 0;
+        const totalScenes = 14;
+        let isPlaying = false;
+        let autoplay = true;
+
+        function getImageSrc(num) {
+            return num === 0 ? "portada.jpg" : `escena${num}.jpg`;
+        }
+
+        function updateUI() {
+            for (let i = 0; i <= totalScenes; i++) {
+                const img = document.getElementById(`img${i}`);
+                if (img) img.classList.toggle("active", i === currentScene);
+
+                const para = document.getElementById(`p${i}`);
+                if (para) para.classList.toggle("reading-active", i === currentScene);
+            }
+
+            const bg = document.getElementById("bgReflection");
+            if (bg) {
+                bg.style.backgroundImage = `url("${getImageSrc(currentScene)}")`;
+            }
+
+            const targetPara = document.getElementById(`p${currentScene}`);
+            if (targetPara && currentScene > 0) {
+                targetPara.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+
+            document.getElementById("btnPrev").disabled = currentScene === 0;
+            document.getElementById("btnNext").disabled = currentScene === totalScenes;
+            document.getElementById("btnPlay").innerText = isPlaying ? "⏸ Pausar" : "▶ Leer";
+        }
+
+        function playAudioForScene(num) {
+            const audio = document.getElementById("audioPlayer");
+            const mp3Path = `audio/p${num}.mp3`;
+            const wavPath = `audio/p${num}.wav`;
+
+            audio.onerror = () => {
+                if (audio.src.endsWith(".mp3")) {
+                    audio.onerror = () => {
+                        isPlaying = false;
+                        updateUI();
+                    };
+                    audio.src = wavPath;
+                    audio.play().catch(() => {});
+                } else {
+                    isPlaying = false;
+                    updateUI();
+                }
+            };
+
+            audio.src = mp3Path;
+            audio.load();
+            audio.play().then(() => {
+                isPlaying = true;
+                updateUI();
+            }).catch(() => {
+                isPlaying = false;
+                updateUI();
+            });
+        }
+
+        function jumpToScene(num) {
+            currentScene = num;
+            updateUI();
+            if (isPlaying) {
+                playAudioForScene(currentScene);
+            }
+        }
+
+        function togglePlay() {
+            const audio = document.getElementById("audioPlayer");
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                updateUI();
+            } else {
+                if (currentScene === 0) currentScene = 1;
+                updateUI();
+                playAudioForScene(currentScene);
+            }
+        }
+
+        function onAudioEnded() {
+            if (autoplay && currentScene < totalScenes) {
+                currentScene++;
+                updateUI();
+                playAudioForScene(currentScene);
+            } else {
+                isPlaying = false;
+                updateUI();
+            }
+        }
+
+        function nextScene() {
+            if (currentScene < totalScenes) {
+                currentScene++;
+                updateUI();
+                if (isPlaying) playAudioForScene(currentScene);
+            }
+        }
+
+        function prevScene() {
+            if (currentScene > 0) {
+                currentScene--;
+                updateUI();
+                if (isPlaying) playAudioForScene(currentScene);
+            }
+        }
+
+        function toggleAutoplay() {
+            autoplay = !autoplay;
+            document.getElementById("btnAutoplay").innerText = autoplay ? "Auto: ON" : "Auto: OFF";
+            document.getElementById("btnAutoplay").classList.toggle("secondary", !autoplay);
+        }
+
+        updateUI();
+    </script>
+<!-- BOTON-VOLVER-LIBRO --><a href="../index.html" id="btn-volver-indice" style="position:fixed;top:14px;left:14px;z-index:99999;background:rgba(15,23,42,0.82);color:#f8fafc;text-decoration:none;padding:8px 14px;border-radius:999px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 12px rgba(0,0,0,0.25);">&#8592; Índice</a>
+</body>
+</html>

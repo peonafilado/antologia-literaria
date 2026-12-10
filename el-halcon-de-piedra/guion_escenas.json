@@ -1,0 +1,100 @@
+[
+  {
+    "escena": 1,
+    "imagen": "escena1.jpg",
+    "actor": "Narrador",
+    "texto": "Había una vez, en lo más alto de los Riscos del Viento, un joven halcón llamado Kael. Tenía las alas más rápidas de toda su camada y soñaba con ser el primero en hacer el legendario giro del relámpago sobre el cañón.",
+    "audio_salida": "audio/p1.mp3"
+  },
+  {
+    "escena": 2,
+    "imagen": "escena2.jpg",
+    "actor": "Narrador",
+    "texto": "Pero una tarde de lluvia, husmeando en una grieta oscura, Kael encontró algo que le robó el aliento: un cristal azul y violeta que brillaba como magia viva. Al acercarse, el cristal proyectaba mundos increíbles, carreras contra dragones de fuego y coronas de oro que podías ganar sin despeinarte una sola pluma.",
+    "audio_salida": "audio/p2.mp3"
+  },
+  {
+    "escena": 3,
+    "imagen": "escena3.jpg",
+    "actor": "Narrador",
+    "texto": "Kael se quedó hipnotizado. Primero fue solo un ratito. Luego dos horas. Después cinco, ocho, diez horas seguidas sin parpadear, con el reflejo neón bailándole en los ojos. Afuera salía el sol, rugía el viento y pasaban las bandadas… pero Kael ya ni se acordaba de qué color era el cielo real.",
+    "audio_salida": "audio/p3.mp3"
+  },
+  {
+    "escena": 4,
+    "imagen": "escena4.jpg",
+    "actor": "Bruno",
+    "texto": "¡Kael, apurate, hermano! ¡Hoy el viento del norte está brutal! Todos vamos a cruzar el cañón y a intentar el giro del relámpago. ¡Vení!",
+    "audio_salida": "audio/p4.mp3"
+  },
+  {
+    "escena": 5,
+    "imagen": "escena5.jpg",
+    "actor": "Kael",
+    "texto": "¡Shhh, Bruno, no me desconcentrés! ¡Ya casi rompo el récord del nivel cien! Aquí adentro soy leyenda… ¿para qué voy a salir a pasar frío y cansarme allá afuera?",
+    "audio_salida": "audio/p5.mp3"
+  },
+  {
+    "escena": 6,
+    "imagen": "escena6.jpg",
+    "actor": "Cuervo",
+    "texto": "Dejalo quieto, Bruno. Un halcón pegado a esa piedrita brillante es música para nosotros. Sin fuerza en las alas, sin aire en el pecho… ¡el rey del cielo se nos está volviendo un juguete fácil!",
+    "audio_salida": "audio/p6.mp3"
+  },
+  {
+    "escena": 7,
+    "imagen": "escena7.jpg",
+    "actor": "Narrador",
+    "texto": "Pero el cielo no perdona a los que se duermen. Una tarde, una tormenta furiosa golpeó el risco sin aviso. Un trueno reventó como un latigazo y la roca donde Kael estaba posado tembló, se partió con un ¡CRAC! aterrador y se desplomó hacia el abismo.",
+    "audio_salida": "audio/p7.mp3"
+  },
+  {
+    "escena": 8,
+    "imagen": "escena8.jpg",
+    "actor": "Narrador",
+    "texto": "El corazón de Kael se detuvo en seco. Saltó al vacío y abrió las alas por instinto… ¡pero sus alas pesaban como plomo mojado! Tenía los músculos entumecidos y la cabeza envuelta en una niebla espesa. Intentó aletear con desesperación, dio vueltas sin control y se estrelló con fuerza contra el barro del fondo.",
+    "audio_salida": "audio/p8.mp3"
+  },
+  {
+    "escena": 9,
+    "imagen": "escena9.jpg",
+    "actor": "Cuervo",
+    "texto": "¿Y tus poderes, campeón del nivel cien? A ver si tus lucecitas de colores te sacan del lodo.",
+    "audio_salida": "audio/p9.mp3"
+  },
+  {
+    "escena": 10,
+    "imagen": "escena10.jpg",
+    "actor": "Narrador",
+    "texto": "Kael sintió un nudo de rabia y vergüenza en la garganta. No podía levantar la cabeza del barro. Cerró los ojos, deseando desaparecer… cuando un silbido feroz partió el aire como un rayo. ¡FUUUUSH! Su madre cayó en picada entre ambos, abrió sus alas enormes como un escudo y espantó al cuervo de un solo golpe de viento.",
+    "audio_salida": "audio/p10.mp3"
+  },
+  {
+    "escena": 11,
+    "imagen": "escena11.jpg",
+    "actor": "Madre",
+    "texto": "Se acabó la cueva, Kael. Mañana, antes de que salga el sol, vos y yo vamos a despertar esas alas. Sin excusas. Todos los días.",
+    "audio_salida": "audio/p11.mp3"
+  },
+  {
+    "escena": 12,
+    "imagen": "escena12.jpg",
+    "actor": "Narrador",
+    "texto": "La primera semana fue una guerra. El aire de la madrugada cortaba como hielo, los hombros le ardían y sus pulmones le rogaban que se rindiera. Cada mañana, desde la grieta oscura, el cristal parecía susurrarle: \"Volvé, Kael… aquí adentro es más fácil.\" Pero Kael apretaba el pico y saltaba igual, ala con ala junto a su madre. Día diez. Día treinta. Día sesenta. Poco a poco, la niebla desapareció de su cabeza, sus plumas volvieron a sonar como acero y su pecho se llenó de un fuego nuevo que ninguna luz falsa le había dado jamás.",
+    "audio_salida": "audio/p12.mp3"
+  },
+  {
+    "escena": 13,
+    "imagen": "escena13.jpg",
+    "actor": "Narrador",
+    "texto": "Cuando llegó el gran vendaval de invierno, Kael no corrió a esconderse. Se lanzó desde la punta del risco, atrapó la ráfaga más salvaje y ejecutó un giro del relámpago perfecto junto a Bruno, que gritaba de pura alegría entre las nubes. Abajo, el cuervo se quedó mudo. Y allá en la grieta, el famoso cristal se veía más pequeño que un grano de polvo.",
+    "audio_salida": "audio/p13.mp3"
+  },
+  {
+    "escena": 14,
+    "imagen": "escena14.jpg",
+    "actor": "Narrador",
+    "texto": "Lo que hacés todos los días decide quién sos: o entrenás tus alas para volar de verdad, o te volvés de piedra frente a una luz falsa.",
+    "audio_salida": "audio/p14.mp3"
+  }
+]

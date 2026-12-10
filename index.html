@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antología de Cuentos y Parábolas • Lic. Carlos Fernando Olivas Montiel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f1c2e;
+      --navy-light: #182b46;
+      --cream: #faf7f2;
+      --card-bg: #ffffff;
+      --gold: #d99b26;
+      --terracotta: #c86428;
+      --terracotta-hover: #a64e1b;
+      --text-main: #1e242b;
+      --text-muted: #5c6672;
+      --border: #e6dfd5;
+      --shadow: 0 10px 25px rgba(15, 28, 46, 0.07);
+      --shadow-hover: 0 16px 34px rgba(15, 28, 46, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header.hero {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 3.4rem 1.5rem 3.2rem;
+      border-bottom: 3px solid rgba(217, 155, 38, 0.35);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    header.hero h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.55rem;
+      color: #ffffff;
+    }
+
+    header.hero .subtitle {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: #dce3ec;
+      margin-bottom: 1rem;
+    }
+
+    header.hero .author {
+      font-size: 0.88rem;
+      color: #b4c0cf;
+      font-weight: 500;
+    }
+
+    main.container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.4rem 1.5rem 4rem;
+      flex: 1;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .count-label {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 155, 38, 0.16);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 223, 213, 0.85);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background-color: #ebe4d8;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .card-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.32;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .card-cta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s, gap 0.2s;
+    }
+
+    .card:hover .card-cta {
+      color: var(--terracotta-hover);
+      gap: 0.55rem;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.6rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <span class="kicker">Libro Digital Interactivo</span>
+    <h1>Antología de Cuentos y Parábolas</h1>
+    <p class="subtitle">Relatos ilustrados e interactivos para pensar y sentir</p>
+    <p class="author">Por Lic. Carlos Fernando Olivas Montiel</p>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="count-label" id="countLabel">Índice general • 9 cuentos disponibles</div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Buscar un cuento..." aria-label="Buscar un cuento" />
+      </div>
+    </div>
+
+    <section class="grid" id="storiesGrid">
+      <!-- CUENTO 01 -->
+      <a class="card" href="./el-banco-de-madera-del-abuelo/index.html" data-search="el banco de madera del abuelo manos cansadas mejores secretos">
+        <img class="card-cover" src="./el-banco-de-madera-del-abuelo/portada.jpeg" onerror="this.onerror=null;this.src='./el-banco-de-madera-del-abuelo/portada.jpg';" alt="El banco de madera del abuelo" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 01</span>
+          <h2 class="card-title">El banco de madera del abuelo</h2>
+          <p class="card-desc">Donde las manos cansadas guardan los mejores secretos</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 02 -->
+      <a class="card" href="./el-halcon-de-piedra/index.html" data-search="el halcon que se volvio de piedra buenos habitos lectura y audio">
+        <img class="card-cover" src="./el-halcon-de-piedra/portada.jpeg" onerror="this.onerror=null;this.src='./el-halcon-de-piedra/portada.jpg';" alt="El halcón que se volvió de piedra" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 02</span>
+          <h2 class="card-title">El halcón que se volvió de piedra</h2>
+          <p class="card-desc">Fábula sobre los buenos hábitos • Lectura y audio</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 03 -->
+      <a class="card" href="./el-ladron-de-palabras/index.html" data-search="el ladron de palabras saber escuchar sin interrumpir conversacion">
+        <img class="card-cover" src="./el-ladron-de-palabras/portada.jpeg" onerror="this.onerror=null;this.src='./el-ladron-de-palabras/portada.jpg';" alt="El ladrón de palabras" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 03</span>
+          <h2 class="card-title">El ladrón de palabras</h2>
+          <p class="card-desc">Gesto positivo: Saber escuchar sin interrumpir ni monopolizar la conversación</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 04 -->
+      <a class="card" href="./el-traductor-de-silencios/index.html" data-search="el traductor de silencios empatia escuchar lo que decimos cuando callamos">
+        <img class="card-cover" src="./el-traductor-de-silencios/portada.jpeg" onerror="this.onerror=null;this.src='./el-traductor-de-silencios/portada.jpg';" alt="El traductor de silencios" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 04</span>
+          <h2 class="card-title">El traductor de silencios</h2>
+          <p class="card-desc">Relato sobre la empatía y el arte de comprender lo que el corazón calla</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 05 -->
+      <a class="card" href="./la-moneda-que-quemaba-el-bolsillo/index.html" data-search="la moneda que quemaba el bolsillo honestidad conciencia verdadero valor">
+        <img class="card-cover" src="./la-moneda-que-quemaba-el-bolsillo/portada.jpeg" onerror="this.onerror=null;this.src='./la-moneda-que-quemaba-el-bolsillo/portada.jpg';" alt="La moneda que quemaba el bolsillo" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 05</span>
+          <h2 class="card-title">La moneda que quemaba el bolsillo</h2>
+          <p class="card-desc">Parábola sobre la honestidad, la conciencia y el verdadero valor de las cosas</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 06 -->
+      <a class="card" href="./el-puente-que-aprendió-a-doblarse/index.html" data-search="el puente que aprendio a doblarse flexibilidad sabiduria tormenta">
+        <img class="card-cover" src="./el-puente-que-aprendió-a-doblarse/portada.jpeg" onerror="this.onerror=null;this.src='./el-puente-que-aprendió-a-doblarse/portada.jpg';" alt="El puente que aprendió a doblarse" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 06</span>
+          <h2 class="card-title">El puente que aprendió a doblarse</h2>
+          <p class="card-desc">Parábola sobre la flexibilidad y la sabiduría para resistir la tormenta</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 07 -->
+      <a class="card" href="./cuento-el-escarabajo-braulio/index.html" data-search="el escarabajo braulio fabula valor ser uno mismo proposito">
+        <img class="card-cover" src="./cuento-el-escarabajo-braulio/portada.jpg" onerror="this.onerror=null;this.src='./cuento-el-escarabajo-braulio/portada.jpeg';" alt="El escarabajo Braulio" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 07</span>
+          <h2 class="card-title">El escarabajo Braulio</h2>
+          <p class="card-desc">Fábula sobre el valor de aceptarse uno mismo y descubrir el propio propósito</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 08 -->
+      <a class="card" href="./cuento_tejones/index.html" data-search="el cuento de los tejones bosque familia cuidado convivencia">
+        <img class="card-cover" src="./cuento_tejones/portada.jpg" onerror="this.onerror=null;this.src='./cuento_tejones/escena1.jpg';" alt="El cuento de los tejones" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 08</span>
+          <h2 class="card-title">El cuento de los tejones</h2>
+          <p class="card-desc">Fábula del bosque sobre la familia, el cuidado mutuo y la convivencia</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+
+      <!-- CUENTO 09 -->
+      <a class="card" href="./cuento_colmena/index.html" data-search="el cuento de la colmena abejas trabajo en equipo armonia bien comun">
+        <img class="card-cover" src="./cuento_colmena/portada.jpg" onerror="this.onerror=null;this.src='./cuento_colmena/escena1.jpg';" alt="El cuento de la colmena" />
+        <div class="card-body">
+          <span class="card-tag">Cuento 09</span>
+          <h2 class="card-title">El cuento de la colmena</h2>
+          <p class="card-desc">Fábula sobre el trabajo en equipo, la armonía y el bien común</p>
+          <span class="card-cta">Abrir cuento →</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="empty-state" id="emptyState">
+      No se encontraron cuentos que coincidan con tu búsqueda.
+    </div>
+  </main>
+
+  <footer>
+    Academia de Ajedrez Mentes Insignes • Lic. Carlos Fernando Olivas Montiel
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const countLabel = document.getElementById('countLabel');
+    const emptyState = document.getElementById('emptyState');
+
+    function normalize(text) {
+      return text
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    searchInput.addEventListener('input', () => {
+      const term = normalize(searchInput.value.trim());
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const haystack = normalize(card.textContent + ' ' + (card.dataset.search || ''));
+        const matches = haystack.includes(term);
+        card.style.display = matches ? 'flex' : 'none';
+        if (matches) visibleCount++;
+      });
+
+      countLabel.textContent = `Índice general • ${visibleCount} ${visibleCount === 1 ? 'cuento disponible' : 'cuentos disponibles'}`;
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

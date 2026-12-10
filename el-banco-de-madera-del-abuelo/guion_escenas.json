@@ -1,0 +1,148 @@
+﻿[
+  {
+    "escena": 1,
+    "archivo_audio": "audio/p1.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "En el patio trasero, bajo la sombra generosa de un viejo árbol de mango, descansaba un banco de madera de cedro que el abuelo Julián había tallado con sus propias manos cincuenta años atrás. Todas las tardes, el anciano se sentaba allí a lijar pequeñas piezas de madera, mientras Mateo, su nieto de nueve años, pasaba de largo con la vista clavada en la pantalla de su tableta."
+      }
+    ]
+  },
+  {
+    "escena": 2,
+    "archivo_audio": "audio/p2.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Aquel martes, Mateo caminaba tan rápido hacia la sala que tropezó con una raíz y casi suelta su tableta. El abuelo Julián levantó la mirada por encima de sus lentes y le hizo un gesto amable con la mano."
+      },
+      {
+        "actor": "Anciano",
+        "voz": "es-NI-FedericoNeural",
+        "rate": "-12%",
+        "pitch": "-10Hz",
+        "texto": "¡Cuidado, campeón! Si corres tan deprisa mirando hacia abajo, te vas a perder el cielo y el camino. Ven, siéntate un momento conmigo en el banco."
+      }
+    ]
+  },
+  {
+    "escena": 3,
+    "archivo_audio": "audio/p3.mp3",
+    "turnos": [
+      {
+        "actor": "Niño",
+        "voz": "es-MX-JorgeNeural",
+        "rate": "+6%",
+        "pitch": "+22Hz",
+        "texto": "¡Ay, abuelo, ahora no puedo! Tengo que pasar un nivel dificilísimo y además ya casi oscurece. Tú siempre cuentas historias muy largas de cuando no había internet, y ese banco ya está todo viejo y rayado."
+      },
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "texto": "El silencio cayó pesado entre las hojas. El abuelo no se enojó; solo bajó lentamente la lija y acarició con sus dedos nudosos las marcas oscuras de la madera."
+      }
+    ]
+  },
+  {
+    "escena": 4,
+    "archivo_audio": "audio/p4.mp3",
+    "turnos": [
+      {
+        "actor": "Anciano",
+        "voz": "es-NI-FedericoNeural",
+        "rate": "-13%",
+        "pitch": "-10Hz",
+        "texto": "Tienes razón en una cosa, Mateo. Este banco está viejo y rayado... igual que mis manos. Pero cada marca aquí no es un defecto: es un mapa. ¿Ves esta pequeña muesca cerca del borde? La hice el día en que nació tu mamá, porque me temblaba el pulso de pura alegría."
+      },
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Mateo, picado por la curiosidad, bajó despacio la tableta y se acercó un paso para mirar de cerca."
+      }
+    ]
+  },
+  {
+    "escena": 5,
+    "archivo_audio": "audio/p5.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Al sentarse por fin junto al anciano, Mateo descubrió que la superficie del banco estaba llena de pequeños relieves que nunca había notado: unas olas diminutas, un barquito de papel tallado y tres iniciales entrelazadas bajo una rama de cedro."
+      },
+      {
+        "actor": "Niño",
+        "voz": "es-MX-JorgeNeural",
+        "rate": "+4%",
+        "pitch": "+24Hz",
+        "texto": "¡Nunca había visto ese barquito, abuelo! ¿Quién lo talló?"
+      }
+    ]
+  },
+  {
+    "escena": 6,
+    "archivo_audio": "audio/p6.mp3",
+    "turnos": [
+      {
+        "actor": "Anciano",
+        "voz": "es-NI-FedericoNeural",
+        "rate": "-14%",
+        "pitch": "-12Hz",
+        "texto": "Lo tallé para enseñarte algo que los árboles entienden mejor que nadie. Nadie construye una sombra en un solo día. Los años nos quitan la prisa, hijo, para darnos paciencia; nos quitan la fuerza de correr, para enseñarnos dónde vale la pena quedarse. Cuando escuchas a un anciano, no escuchas el pasado muerto: escuchas los puentes que ya cruzamos para que tú no tengas que tropezar en la oscuridad."
+      }
+    ]
+  },
+  {
+    "escena": 7,
+    "archivo_audio": "audio/p7.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Mateo sintió un calor distinto en el pecho, mucho más vivo que cualquier pantalla. Apagó por completo su tableta, la dejó a un lado y tomó la lija y el pequeño barquito de madera que el abuelo estaba puliendo."
+      },
+      {
+        "actor": "Niño",
+        "voz": "es-MX-JorgeNeural",
+        "rate": "+0%",
+        "pitch": "+20Hz",
+        "texto": "Perdóname por hablar sin pensar, abuelo. ¿Me enseñas a lijar siguiendo la veta de la madera... y me cuentas la historia de ese barquito desde el principio?"
+      }
+    ]
+  },
+  {
+    "escena": 8,
+    "archivo_audio": "audio/p8.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "texto": "Esa tarde cayó el anochecer más dulce del año. Bajo las primeras estrellas y la cálida luz del patio, las manos jóvenes y las manos ancianas trabajaron al mismo ritmo, descubriendo que el verdadero tesoro de una casa nunca está en lo más nuevo, sino en quien supo cuidarla con amor antes de que llegáramos."
+      },
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-8%",
+        "pitch": "-2Hz",
+        "texto": "Moraleja: Quien se detiene a escuchar a los mayores descubre que sus arrugas no son el fin del camino, sino el mapa más generoso para caminar con sabiduría."
+      }
+    ]
+  }
+]

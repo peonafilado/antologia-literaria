@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El traductor de silencios</title>
+
+  <!-- Open Graph para WhatsApp y redes sociales -->
+  <meta property="og:title" content="El traductor de silencios" />
+  <meta property="og:description" content="A veces el corazón no necesita gritar para ser escuchado. Un cuento ilustrado sobre la empatía hacia quien sufre en silencio." />
+  <meta property="og:image" content="portada.jpeg" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #f3f0ff 0%, #e4dcf7 100%);
+      --text-color: #252033;
+      --accent-color: #6d28d9;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --border-soft: rgba(109, 40, 217, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--bg-grad);
+      color: var(--text-color);
+      min-height: 100vh;
+      transition: background 0.7s ease, color 0.5s ease;
+      line-height: 1.72;
+    }
+
+    .book-layout {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .story-column {
+      width: 46%;
+      padding: 2rem 2.2rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .story-header {
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .story-badge {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-bottom: 0.35rem;
+    }
+
+    .story-header h1 {
+      font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+      line-height: 1.18;
+      margin-bottom: 0.35rem;
+    }
+
+    .story-subtitle {
+      font-style: italic;
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .controls-bar {
+      position: sticky;
+      top: 0.5rem;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(24, 24, 34, 0.86);
+      color: #f8fafc;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ctrl-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn.primary { background: #7c3aed; color: #fff; }
+    .ctrl-btn.primary:hover { background: #8b5cf6; }
+
+    .scene-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.92;
+      padding-right: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .read-para {
+      scroll-margin-top: 80px;
+      padding: 1.25rem 1.35rem;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      font-size: 1.08rem;
+    }
+
+    .read-para p + p {
+      margin-top: 0.75rem;
+    }
+
+    .read-para.active {
+      border-color: var(--accent-color);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+      transform: translateX(4px);
+    }
+
+    .dialogue {
+      font-style: italic;
+    }
+
+    .moral-box {
+      margin-top: 1rem;
+      padding: 1rem 1.15rem;
+      border-left: 4px solid var(--accent-color);
+      border-radius: 0 12px 12px 0;
+      background: rgba(124, 58, 237, 0.1);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .art-stage {
+      width: 54%;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 1.5rem 2rem 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-frame {
+      width: 100%;
+      height: 100%;
+      max-height: 92vh;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.12);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.35s ease;
+    }
+
+    .art-caption {
+      position: absolute;
+      bottom: 0.8rem;
+      right: 0.9rem;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-family: system-ui, sans-serif;
+      font-size: 0.76rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    @media (max-width: 900px) {
+      .book-layout {
+        flex-direction: column-reverse;
+      }
+
+      .art-stage {
+        width: 100%;
+        height: 46vh;
+        position: sticky;
+        top: 0;
+        z-index: 25;
+        padding: 0.6rem;
+        background: var(--bg-grad);
+      }
+
+      .art-frame {
+        max-height: 100%;
+        border-radius: 16px;
+      }
+
+      .story-column {
+        width: 100%;
+        padding: 1.1rem 1rem 4rem;
+      }
+
+      .controls-bar {
+        top: calc(46vh + 0.35rem);
+      }
+
+      .read-para {
+        scroll-margin-top: calc(46vh + 70px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="book-layout">
+    <main class="story-column">
+      <header class="story-header">
+        <span class="story-badge">Cuento Ilustrado · Empatía</span>
+        <h1>El traductor de silencios</h1>
+        <p class="story-subtitle">A veces el corazón no necesita gritar para ser escuchado</p>
+      </header>
+
+      <nav class="controls-bar" aria-label="Controles de lectura y narración">
+        <div class="controls-group">
+          <button id="btnPlay" class="ctrl-btn primary">▶ Play</button>
+          <button id="btnPause" class="ctrl-btn">⏸ Pausa</button>
+        </div>
+        <div class="controls-group">
+          <button id="btnPrev" class="ctrl-btn">◀ Ant</button>
+          <button id="btnNext" class="ctrl-btn">Sig ▶</button>
+        </div>
+        <span id="sceneCounter" class="scene-counter">Escena 1 / 8</span>
+      </nav>
+
+      <article class="read-para active" data-scene="1"
+        data-bg="linear-gradient(135deg, #f3f0ff 0%, #e4dcf7 100%)"
+        data-text="#252033" data-accent="#6d28d9" data-card="rgba(255,255,255,0.84)">
+        <p>En el patio colonial de la escuela, bajo las ramas violetas de un gran árbol de jacaranda, el recreo sonaba a risas, pasos rápidos y rebotes de balón. Tomás corría detrás de su pelota blanca y negra cuando, por el rabillo del ojo, notó algo distinto: sentada sola en un banco de piedra bajo los arcos, Clara abrazaba su cuaderno cerrado con los hombros encogidos mientras caían las primeras gotas de lluvia.</p>
+      </article>
+
+      <article class="read-para" data-scene="2"
+        data-bg="linear-gradient(135deg, #e7edf5 0%, #cbd7e6 100%)"
+        data-text="#1e293b" data-accent="#475569" data-card="rgba(255,255,255,0.84)">
+        <p>Desde la cancha, sus compañeros le gritaron que pateara antes de que arreciara el aguacero. Tomás miró el balón y luego volvió la vista hacia el corredor de piedra: Clara no lloraba ni pedía ayuda, pero sus dedos apretaban con demasiada fuerza el borde de su libreta.</p>
+        <p class="dialogue">—¡Sigan sin mí! Ahorita regreso... —avisó Tomás, tomando el balón bajo el brazo mientras caminaba despacio hacia los arcos.</p>
+      </article>
+
+      <article class="read-para" data-scene="3"
+        data-bg="linear-gradient(135deg, #e0f2fe 0%, #cbd5e1 100%)"
+        data-text="#1e293b" data-accent="#0284c7" data-card="rgba(255,255,255,0.86)">
+        <p>Tomás dejó el balón en las lajas del suelo y se sentó a una distancia respetuosa, sin invadir el espacio ni hacer preguntas incómodas. Metió la mano en su bolsillo, sacó una pequeña grulla de papel azul celeste y se la extendió con una sonrisa tranquila.</p>
+        <p class="dialogue">—A veces la lluvia hace tanto ruido que no deja pensar... pero a esta grulla le gusta escuchar en silencio. ¿Te la puedo regalar?</p>
+      </article>
+
+      <article class="read-para" data-scene="4"
+        data-bg="linear-gradient(135deg, #fef3c7 0%, #e0f2fe 100%)"
+        data-text="#27201a" data-accent="#b45309" data-card="rgba(255,255,255,0.86)">
+        <p class="dialogue">—Gracias, Tomás... —murmuró Clara, dejando que la tensión de sus ojos se suavizara por primera vez en toda la semana—. Es que nos mudamos hace poco y extraño tanto mi antigua casa que me daba pena decirlo. Sentía que nadie lo iba a notar.</p>
+        <p>Tomás no dio sermones ni intentó cambiar de tema; solo sacó un cuadrito de papel amarillo cálido y puso sus manos junto a las de ella para doblar una segunda grulla, paso a paso, sin ninguna prisa.</p>
+      </article>
+
+      <article class="read-para" data-scene="5"
+        data-bg="linear-gradient(135deg, #fef9c3 0%, #fde68a 100%)"
+        data-text="#2c2119" data-accent="#b45309" data-card="rgba(255,255,255,0.85)">
+        <p class="dialogue">—No tienes que apurarte para estar bien, Clara. Cuando algo pesa por dentro, no hace falta gritarlo para que importe. Si quieres, hoy solo doblamos papel y miramos la lluvia.</p>
+        <p>Clara soltó una pequeña risa al ver cómo las alas amarillas tomaban forma. Por primera vez desde su llegada, sintió que alguien había sabido traducir su silencio sin obligarla a dar explicaciones.</p>
+      </article>
+
+      <article class="read-para" data-scene="6"
+        data-bg="linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%)"
+        data-text="#2c2119" data-accent="#c2410c" data-card="rgba(255,255,255,0.86)">
+        <p>Poco a poco la lluvia amainó y un rayo de sol dorado bañó las piedras húmedas y los pétalos morados caídos del jacaranda. Clara abrió por fin su cuaderno kraft y le mostró a Tomás los dibujos que guardaba de su antiguo pueblo.</p>
+        <p class="dialogue">—Esta era la plaza donde caminaba con mi abuela... nunca se la había enseñado a nadie aquí.</p>
+      </article>
+
+      <article class="read-para" data-scene="7"
+        data-bg="linear-gradient(135deg, #fffbeb 0%, #fde68a 100%)"
+        data-text="#2c2119" data-accent="#b45309" data-card="rgba(255,255,255,0.86)">
+        <p>Al escampar, dos compañeros se acercaron curiosos al ver las grullas de papel sobre el banco. Tomás presentó a Clara con naturalidad, y ella, ya sin esconder la mirada, le enseñó cómo doblar las alas mientras compartía su primera sonrisa amplia de la tarde.</p>
+        <p class="dialogue">—Si quieren, les enseño a hacer una... pero con paciencia, que si se corre, el papel se arruga.</p>
+      </article>
+
+      <article class="read-para" data-scene="8"
+        data-bg="linear-gradient(135deg, #fdf4ff 0%, #fef3c7 100%)"
+        data-text="#2b1f33" data-accent="#7c3aed" data-card="rgba(255,255,255,0.88)">
+        <p>Cuando sonó la campana, el grupo cruzó junto el patio soleado salpicado de pétalos violetas. Clara caminaba con su cuaderno abierto contra el pecho y la grulla azul entre los dedos, sabiendo que ya no estaba invisible, mientras Tomás avanzaba a su lado con el balón y el corazón liviano.</p>
+        <div class="moral-box">
+          «La verdadera empatía no espera a escuchar un grito de auxilio: sabe leer el silencio de quien sufre y sentarse a su lado hasta que vuelva a salir el sol.»
+        </div>
+      </article>
+    </main>
+
+    <aside class="art-stage">
+      <div class="art-frame">
+        <img id="sceneImg" src="escena1.jpeg" alt="Ilustración de la escena actual" />
+        <span id="artCaption" class="art-caption">Escena 1</span>
+      </div>
+    </aside>
+  </div>
+
+  <audio id="voicePlayer" preload="auto"></audio>
+
+  <script>
+    const paras = Array.from(document.querySelectorAll('.read-para'));
+    const totalScenes = paras.length;
+    const sceneImg = document.getElementById('sceneImg');
+    const artCaption = document.getElementById('artCaption');
+    const sceneCounter = document.getElementById('sceneCounter');
+    const voicePlayer = document.getElementById('voicePlayer');
+
+    let currentScene = 1;
+    let isPlayingSequence = false;
+
+    const imageExts = ['jpeg', 'jpg', 'png'];
+
+    function loadSceneImage(num) {
+      let extIndex = 0;
+      const tryNext = () => {
+        if (extIndex >= imageExts.length) return;
+        const candidate = `escena${num}.${imageExts[extIndex]}`;
+        extIndex++;
+        const tester = new Image();
+        tester.onload = () => {
+          sceneImg.style.opacity = '0.25';
+          setTimeout(() => {
+            sceneImg.src = candidate;
+            sceneImg.style.opacity = '1';
+          }, 120);
+        };
+        tester.onerror = tryNext;
+        tester.src = candidate;
+      };
+      tryNext();
+    }
+
+    function applyTheme(para) {
+      const root = document.documentElement;
+      root.style.setProperty('--bg-grad', para.dataset.bg);
+      root.style.setProperty('--text-color', para.dataset.text);
+      root.style.setProperty('--accent-color', para.dataset.accent);
+      root.style.setProperty('--card-bg', para.dataset.card);
+    }
+
+    function activateScene(num, shouldScroll = true) {
+      if (num < 1 || num > totalScenes) return;
+      currentScene = num;
+
+      paras.forEach((p, idx) => {
+        p.classList.toggle('active', idx + 1 === num);
+      });
+
+      const activePara = paras[num - 1];
+      applyTheme(activePara);
+      loadSceneImage(num);
+      artCaption.textContent = `Escena ${num}`;
+      sceneCounter.textContent = `Escena ${num} / ${totalScenes}`;
+
+      if (shouldScroll) {
+        activePara.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    async function playSceneAudio(num) {
+      const candidates = [`audio/p${num}.mp3`, `audio/p${num}.wav`];
+      for (const src of candidates) {
+        const played = await new Promise((resolve) => {
+          voicePlayer.pause();
+          voicePlayer.src = src;
+
+          const cleanup = () => {
+            voicePlayer.removeEventListener('canplay', onCanPlay);
+            voicePlayer.removeEventListener('error', onErr);
+          };
+
+          const onCanPlay = () => {
+            cleanup();
+            voicePlayer.play().then(() => resolve(true)).catch(() => resolve(false));
+          };
+
+          const onErr = () => {
+            cleanup();
+            resolve(false);
+          };
+
+          voicePlayer.addEventListener('canplay', onCanPlay, { once: true });
+          voicePlayer.addEventListener('error', onErr, { once: true });
+          voicePlayer.load();
+        });
+
+        if (played) return true;
+      }
+      return false;
+    }
+
+    voicePlayer.addEventListener('ended', async () => {
+      if (!isPlayingSequence) return;
+      if (currentScene < totalScenes) {
+        activateScene(currentScene + 1, true);
+        await playSceneAudio(currentScene);
+      } else {
+        isPlayingSequence = false;
+      }
+    });
+
+    document.getElementById('btnPlay').addEventListener('click', async () => {
+      isPlayingSequence = true;
+      activateScene(currentScene, true);
+      await playSceneAudio(currentScene);
+    });
+
+    document.getElementById('btnPause').addEventListener('click', () => {
+      isPlayingSequence = false;
+      voicePlayer.pause();
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', async () => {
+      const target = Math.max(1, currentScene - 1);
+      activateScene(target, true);
+      if (isPlayingSequence) await playSceneAudio(target);
+    });
+
+    document.getElementById('btnNext').addEventListener('click', async () => {
+      const target = Math.min(totalScenes, currentScene + 1);
+      activateScene(target, true);
+      if (isPlayingSequence) await playSceneAudio(target);
+    });
+
+    paras.forEach((p) => {
+      p.addEventListener('click', async () => {
+        const num = Number(p.dataset.scene);
+        activateScene(num, false);
+        if (isPlayingSequence) await playSceneAudio(num);
+      });
+    });
+
+    activateScene(1, false);
+  </script>
+<!-- BOTON-VOLVER-LIBRO --><a href="../index.html" id="btn-volver-indice" style="position:fixed;top:14px;left:14px;z-index:99999;background:rgba(15,23,42,0.82);color:#f8fafc;text-decoration:none;padding:8px 14px;border-radius:999px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 12px rgba(0,0,0,0.25);">&#8592; Índice</a>
+</body>
+</html>

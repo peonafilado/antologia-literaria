@@ -1,0 +1,155 @@
+﻿[
+  {
+    "escena": 1,
+    "archivo_audio": "audio/p1.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "En el patio colonial de la escuela, bajo las ramas violetas de un gran árbol de jacaranda, el recreo sonaba a risas, pasos rápidos y rebotes de balón. Tomás corría detrás de su pelota blanca y negra cuando, por el rabillo del ojo, notó algo distinto: sentada sola en un banco de piedra bajo los arcos, Clara abrazaba su cuaderno cerrado con los hombros encogidos mientras caían las primeras gotas de lluvia."
+      }
+    ]
+  },
+  {
+    "escena": 2,
+    "archivo_audio": "audio/p2.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Desde la cancha, sus compañeros le gritaron que pateara antes de que arreciara el aguacero. Tomás miró el balón y luego volvió la vista hacia el corredor de piedra: Clara no lloraba ni pedía ayuda, pero sus dedos apretaban con demasiada fuerza el borde de su libreta."
+      },
+      {
+        "actor": "Niño",
+        "voz": "es-MX-JorgeNeural",
+        "rate": "+4%",
+        "pitch": "+18Hz",
+        "texto": "¡Sigan sin mí! Ahorita regreso..."
+      }
+    ]
+  },
+  {
+    "escena": 3,
+    "archivo_audio": "audio/p3.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "texto": "Tomás dejó el balón en las lajas del suelo y se sentó a una distancia respetuosa, sin invadir el espacio ni hacer preguntas incómodas. Metió la mano en su bolsillo, sacó una pequeña grulla de papel azul celeste y se la extendió con una sonrisa tranquila."
+      },
+      {
+        "actor": "Niño",
+        "voz": "es-MX-JorgeNeural",
+        "rate": "-2%",
+        "pitch": "+16Hz",
+        "texto": "A veces la lluvia hace tanto ruido que no deja pensar... pero a esta grulla le gusta escuchar en silencio. ¿Te la puedo regalar?"
+      }
+    ]
+  },
+  {
+    "escena": 4,
+    "archivo_audio": "audio/p4.mp3",
+    "turnos": [
+      {
+        "actor": "Niña",
+        "voz": "es-MX-DaliaNeural",
+        "rate": "-6%",
+        "pitch": "+14Hz",
+        "texto": "Gracias, Tomás... Es que nos mudamos hace poco y extraño tanto mi antigua casa que me daba pena decirlo. Sentía que nadie lo iba a notar."
+      },
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Tomás no dio sermones ni intentó cambiar de tema; solo sacó un cuadrito de papel amarillo cálido y puso sus manos junto a las de ella para doblar una segunda grulla, paso a paso, sin ninguna prisa."
+      }
+    ]
+  },
+  {
+    "escena": 5,
+    "archivo_audio": "audio/p5.mp3",
+    "turnos": [
+      {
+        "actor": "Niño",
+        "voz": "es-MX-JorgeNeural",
+        "rate": "-3%",
+        "pitch": "+16Hz",
+        "texto": "No tienes que apurarte para estar bien, Clara. Cuando algo pesa por dentro, no hace falta gritarlo para que importe. Si quieres, hoy solo doblamos papel y miramos la lluvia."
+      },
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Clara soltó una pequeña risa al ver cómo las alas amarillas tomaban forma. Por primera vez desde su llegada, sintió que alguien había sabido traducir su silencio sin obligarla a dar explicaciones."
+      }
+    ]
+  },
+  {
+    "escena": 6,
+    "archivo_audio": "audio/p6.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Poco a poco la lluvia amainó y un rayo de sol dorado bañó las piedras húmedas y los pétalos morados caídos del jacaranda. Clara abrió por fin su cuaderno kraft y le mostró a Tomás los dibujos que guardaba de su antiguo pueblo."
+      },
+      {
+        "actor": "Niña",
+        "voz": "es-MX-DaliaNeural",
+        "rate": "-2%",
+        "pitch": "+16Hz",
+        "texto": "Esta era la plaza donde caminaba con mi abuela... nunca se la había enseñado a nadie aquí."
+      }
+    ]
+  },
+  {
+    "escena": 7,
+    "archivo_audio": "audio/p7.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "texto": "Al escampar, dos compañeros se acercaron curiosos al ver las grullas de papel sobre el banco. Tomás presentó a Clara con naturalidad, y ella, ya sin esconder la mirada, le enseñó cómo doblar las alas mientras compartía su primera sonrisa amplia de la tarde."
+      },
+      {
+        "actor": "Niña",
+        "voz": "es-MX-DaliaNeural",
+        "rate": "+0%",
+        "pitch": "+18Hz",
+        "texto": "Si quieren, les enseño a hacer una... pero con paciencia, que si se corre, el papel se arruga."
+      }
+    ]
+  },
+  {
+    "escena": 8,
+    "archivo_audio": "audio/p8.mp3",
+    "turnos": [
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "texto": "Cuando sonó la campana, el grupo cruzó junto el patio soleado salpicado de pétalos violetas. Clara caminaba con su cuaderno abierto contra el pecho y la grulla azul entre los dedos, sabiendo que ya no estaba invisible, mientras Tomás avanzaba a su lado con el balón y el corazón liviano."
+      },
+      {
+        "actor": "Narrador",
+        "voz": "es-NI-YolandaNeural",
+        "rate": "-8%",
+        "pitch": "-2Hz",
+        "texto": "Moraleja: La verdadera empatía no espera a escuchar un grito de auxilio: sabe leer el silencio de quien sufre y sentarse a su lado hasta que vuelva a salir el sol."
+      }
+    ]
+  }
+]

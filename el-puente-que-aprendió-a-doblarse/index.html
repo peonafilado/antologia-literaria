@@ -1,0 +1,571 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El puente que aprendió a doblarse — Lectura Ilustrada</title>
+
+    <meta property="og:title" content="El puente que aprendió a doblarse">
+    <meta property="og:description" content="Fábula ilustrada sobre la resiliencia y la flexibilidad emocional ante las crisis.">
+    <meta property="og:image" content="portada.jpeg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="./index.html">
+
+    <style>
+        :root {
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --accent: #0d9488;
+            --text-dark: #0f172a;
+            --bubble-bg: rgba(255, 255, 255, 0.88);
+            --bubble-active: rgba(224, 242, 254, 0.97);
+            --bubble-border: #0284c7;
+            --bg-tint: rgba(240, 253, 250, 0.82);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #f0fdf4;
+        }
+
+        .bg-reflection {
+            position: fixed;
+            inset: 0;
+            background-image: url("portada.jpeg");
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) saturate(1.15);
+            transform: scale(1.08);
+            opacity: 0.22;
+            z-index: 0;
+            pointer-events: none;
+            transition: background-image 0.45s ease;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-tint);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #115e59;
+        }
+
+        .brand p {
+            font-size: 0.78rem;
+            color: #475569;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        button.secondary {
+            background: #334155;
+        }
+
+        button.secondary:hover:not(:disabled) {
+            background: #1e293b;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 60px);
+            overflow: hidden;
+        }
+
+        .text-panel {
+            width: 46%;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth;
+        }
+
+        .dedication {
+            background: rgba(255, 255, 255, 0.85);
+            border-left: 4px solid var(--accent);
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: #134e4a;
+        }
+
+        .read-para {
+            background: var(--bubble-bg);
+            color: var(--text-dark);
+            border: 2px solid rgba(148, 163, 184, 0.35);
+            border-radius: 16px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        .read-para:hover {
+            background: rgba(255, 255, 255, 0.97);
+            border-color: rgba(2, 132, 199, 0.5);
+        }
+
+        .read-para.reading-active {
+            background: var(--bubble-active);
+            color: #0f172a;
+            border-color: var(--bubble-border);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+            transform: translateX(3px);
+        }
+
+        .scene-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            background: #ccfbf1;
+            color: #0f766e;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+        }
+
+        .read-para.reading-active .scene-badge {
+            background: #bae6fd;
+            color: #0369a1;
+        }
+
+        .actor-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+            margin-left: 6px;
+        }
+
+        .para-text {
+            font-size: 1rem;
+            line-height: 1.55;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .moral-box {
+            background: rgba(240, 253, 250, 0.94);
+            color: #115e59;
+            border: 2px dashed #0d9488;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .moral-box.reading-active {
+            background: var(--bubble-active);
+            border-color: var(--bubble-border);
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+        }
+
+        .art-stage {
+            width: 54%;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .art-wrapper {
+            width: 100%;
+            max-width: 920px;
+            aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background: #020617;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .art-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .art-img.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                padding: 8px 12px;
+            }
+
+            .brand h1 { font-size: 1rem; }
+            .brand p { display: none; }
+
+            button {
+                padding: 6px 10px;
+                font-size: 0.78rem;
+            }
+
+            .main-container {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+
+            .art-stage {
+                position: sticky;
+                top: 46px;
+                z-index: 15;
+                width: 100%;
+                height: 40vh;
+                min-height: 190px;
+                max-height: 320px;
+                padding: 8px 12px;
+                background: rgba(15, 23, 42, 0.96);
+                border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+            }
+
+            .art-wrapper {
+                width: auto;
+                height: 100%;
+                max-width: 100%;
+                aspect-ratio: 16 / 9;
+                border-radius: 10px;
+            }
+
+            .text-panel {
+                width: 100%;
+                height: auto;
+                overflow: visible;
+                padding: 14px 12px 40px;
+                gap: 12px;
+            }
+
+            .para-text {
+                font-size: 0.96rem;
+                line-height: 1.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-reflection" id="bgReflection"></div>
+    <div class="bg-overlay"></div>
+
+    <header>
+        <div class="brand">
+            <h1>El puente que aprendió a doblarse</h1>
+            <p>Fábula sobre la resiliencia y flexibilidad ante las crisis • Cuento #11</p>
+        </div>
+        <div class="controls">
+            <button id="btnPrev" class="secondary" onclick="prevScene()">◀ Ant.</button>
+            <button id="btnPlay" onclick="togglePlay()">▶ Leer</button>
+            <button id="btnNext" class="secondary" onclick="nextScene()">Sig. ▶</button>
+            <button id="btnAutoplay" class="secondary" onclick="toggleAutoplay()">Auto: ON</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="text-panel" id="textPanel">
+            <div class="dedication">
+                Para los que creen que ser fuerte es no doblarse nunca, hasta que llega la tormenta y prueban que aguanta más lo que sabe ceder que lo que se pone duro.
+            </div>
+
+            <div class="read-para" id="p1" onclick="jumpToScene(1)">
+                <span class="scene-badge">Escena 1</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">En lo alto del Valle de las Brumas, donde el río Piedra Blanca bajaba rugiendo entre peñascos, existía un puente viejo de madera y cuerda construido por los abuelos del pueblo. A diferencia de los puentes rígidos de piedra de la ciudad, aquel puente se mecía apenas cuando soplaba el viento fuerte o cuando pasaba una carreta cargada.</p>
+            </div>
+
+            <div class="read-para" id="p2" onclick="jumpToScene(2)">
+                <span class="scene-badge">Escena 2</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Tomás, un muchacho de once años orgulloso y terco como una mula joven, detestaba ese movimiento. Cada vez que cruzaba hacia la escuela y sentía las tablas ceder un poco bajo sus botas, fruncía el ceño y pateaba los maderos con rabia.</p>
+            </div>
+
+            <div class="read-para" id="p3" onclick="jumpToScene(3)">
+                <span class="scene-badge">Escena 3</span><span class="actor-tag">[Tomás]</span>
+                <p class="para-text">—Este puente da vergüenza, don Mateo —le dijo una tarde al anciano guardián del río, que revisaba los amarres con calma—. Un puente de verdad debería ser duro como una roca, sin moverse ni un milímetro.</p>
+            </div>
+
+            <div class="read-para" id="p4" onclick="jumpToScene(4)">
+                <span class="scene-badge">Escena 4</span><span class="actor-tag">[Don Mateo]</span>
+                <p class="para-text">—Fijate bien en aquel roble seco y en esa caña verde de bambú, Tomás —le respondió el anciano con voz tranquila mientras ajustaba una soga gruesa—. Cuando llegue el vendaval de esta noche, vas a ver cuál de los dos sigue en pie al amanecer.</p>
+            </div>
+
+            <div class="read-para" id="p5" onclick="jumpToScene(5)">
+                <span class="scene-badge">Escena 5</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">A medianoche, el cielo se partió en relámpagos y la tormenta cayó con furia sobre el valle. El río creció como una bestia desatada, arrastrando troncos y piedras gigantes contra las bases del barranco. Tomás, empapado bajo la lluvia junto a don Mateo, vio con los ojos muy abiertos cómo el tronco seco y rígido del roble intentaba resistir el golpe del viento sin ceder un ápice… hasta que sonó un estruendo seco —¡CRAC!— y se partió en dos, cayendo al abismo.</p>
+            </div>
+
+            <div class="read-para" id="p6" onclick="jumpToScene(6)">
+                <span class="scene-badge">Escena 6</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">En cambio, el puente viejo crujió, se inclinó con la fuerza de las ráfagas, dejó pasar la furia del agua por debajo y, cuando la racha pasó, volvió suavemente a su lugar sin soltar una sola tabla.</p>
+            </div>
+
+            <div class="read-para" id="p7" onclick="jumpToScene(7)">
+                <span class="scene-badge">Escena 7</span><span class="actor-tag">[Don Mateo]</span>
+                <p class="para-text">—¿Lo ves, muchacho? Si este puente hubiera sido rígido como vos querías, la corriente lo habría hecho pedazos hace horas. Doblarte cuando golpea la crisis no te hace débil; te salva la vida.</p>
+            </div>
+
+            <div class="read-para" id="p8" onclick="jumpToScene(8)">
+                <span class="scene-badge">Escena 8</span><span class="actor-tag">[Narrador]</span>
+                <p class="para-text">Al amanecer, cuando el sol volvió a iluminar el valle y el río recuperó su calma, Tomás cruzó el puente despacio. Esta vez no pateó las tablas: apoyó su mano sobre la baranda tibia y comprendió que la verdadera fortaleza no está en ponerse duro frente a la tormenta, sino en saber adaptarse sin perder el rumbo.</p>
+            </div>
+
+            <div class="moral-box" id="p9" onclick="jumpToScene(9)">
+                <span class="scene-badge">MORALEJA</span>
+                <p class="para-text">La rigidez se quiebra al primer golpe fuerte; la flexibilidad emocional te permite doblarte ante la crisis sin perder tu propósito.</p>
+            </div>
+        </div>
+
+        <div class="art-stage">
+            <div class="art-wrapper">
+                <img src="portada.jpeg" id="img0" class="art-img active" alt="Portada">
+                <img src="escena1.jpeg" id="img1" class="art-img" alt="Escena 1">
+                <img src="escena2.jpeg" id="img2" class="art-img" alt="Escena 2">
+                <img src="escena3.jpeg" id="img3" class="art-img" alt="Escena 3">
+                <img src="escena4.jpeg" id="img4" class="art-img" alt="Escena 4">
+                <img src="escena5.jpeg" id="img5" class="art-img" alt="Escena 5">
+                <img src="escena6.jpeg" id="img6" class="art-img" alt="Escena 6">
+                <img src="escena7.jpeg" id="img7" class="art-img" alt="Escena 7">
+                <img src="escena8.jpeg" id="img8" class="art-img" alt="Escena 8">
+                <img src="escena8.jpeg" id="img9" class="art-img" alt="Moraleja">
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" onended="onAudioEnded()"></audio>
+
+    <script>
+        let currentScene = 0;
+        const totalScenes = 9;
+        let isPlaying = false;
+        let autoplay = true;
+        let fallbackTimer = null;
+
+        function getImageSrc(num) {
+            if (num === 0) return "portada.jpeg";
+            if (num === 9) return "escena8.jpeg";
+            return `escena${num}.jpeg`;
+        }
+
+        function clearFallbackTimer() {
+            if (fallbackTimer) {
+                clearTimeout(fallbackTimer);
+                fallbackTimer = null;
+            }
+        }
+
+        function estimateReadingMs(num) {
+            const para = document.getElementById(`p${num}`);
+            const text = para ? para.innerText.trim() : "";
+            const words = text.split(/\s+/).filter(Boolean).length;
+            return Math.max(3500, Math.min(12000, words * 360));
+        }
+
+        function updateUI() {
+            for (let i = 0; i <= totalScenes; i++) {
+                const img = document.getElementById(`img${i}`);
+                if (img) img.classList.toggle("active", i === currentScene);
+
+                const para = document.getElementById(`p${i}`);
+                if (para) para.classList.toggle("reading-active", i === currentScene);
+            }
+
+            const bg = document.getElementById("bgReflection");
+            if (bg) {
+                bg.style.backgroundImage = `url("${getImageSrc(currentScene)}")`;
+            }
+
+            const targetPara = document.getElementById(`p${currentScene}`);
+            if (targetPara && currentScene > 0) {
+                targetPara.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+
+            document.getElementById("btnPrev").disabled = currentScene === 0;
+            document.getElementById("btnNext").disabled = currentScene === totalScenes;
+            document.getElementById("btnPlay").innerText = isPlaying ? "⏸ Pausar" : "▶ Leer";
+        }
+
+        function scheduleReadingFallback(num) {
+            clearFallbackTimer();
+            if (!isPlaying) return;
+            fallbackTimer = setTimeout(() => {
+                if (!isPlaying) return;
+                if (autoplay && currentScene < totalScenes) {
+                    currentScene++;
+                    updateUI();
+                    playAudioForScene(currentScene);
+                } else {
+                    isPlaying = false;
+                    updateUI();
+                }
+            }, estimateReadingMs(num));
+        }
+
+        function playAudioForScene(num) {
+            clearFallbackTimer();
+            const audio = document.getElementById("audioPlayer");
+            const mp3Path = `audio/p${num}.mp3`;
+            const wavPath = `audio/p${num}.wav`;
+
+            audio.onerror = () => {
+                if (audio.src.endsWith(".mp3")) {
+                    audio.onerror = () => {
+                        scheduleReadingFallback(num);
+                    };
+                    audio.src = wavPath;
+                    audio.play().catch(() => scheduleReadingFallback(num));
+                } else {
+                    scheduleReadingFallback(num);
+                }
+            };
+
+            audio.src = mp3Path;
+            audio.load();
+            audio.play().then(() => {
+                isPlaying = true;
+                updateUI();
+            }).catch(() => {
+                scheduleReadingFallback(num);
+            });
+        }
+
+        function jumpToScene(num) {
+            clearFallbackTimer();
+            currentScene = num;
+            updateUI();
+            if (isPlaying) {
+                playAudioForScene(currentScene);
+            }
+        }
+
+        function togglePlay() {
+            const audio = document.getElementById("audioPlayer");
+            if (isPlaying) {
+                clearFallbackTimer();
+                audio.pause();
+                isPlaying = false;
+                updateUI();
+            } else {
+                isPlaying = true;
+                if (currentScene === 0) currentScene = 1;
+                updateUI();
+                playAudioForScene(currentScene);
+            }
+        }
+
+        function onAudioEnded() {
+            clearFallbackTimer();
+            if (autoplay && currentScene < totalScenes) {
+                currentScene++;
+                updateUI();
+                playAudioForScene(currentScene);
+            } else {
+                isPlaying = false;
+                updateUI();
+            }
+        }
+
+        function nextScene() {
+            clearFallbackTimer();
+            if (currentScene < totalScenes) {
+                currentScene++;
+                updateUI();
+                if (isPlaying) playAudioForScene(currentScene);
+            }
+        }
+
+        function prevScene() {
+            clearFallbackTimer();
+            if (currentScene > 0) {
+                currentScene--;
+                updateUI();
+                if (isPlaying) playAudioForScene(currentScene);
+            }
+        }
+
+        function toggleAutoplay() {
+            autoplay = !autoplay;
+            document.getElementById("btnAutoplay").innerText = autoplay ? "Auto: ON" : "Auto: OFF";
+            document.getElementById("btnAutoplay").classList.toggle("secondary", !autoplay);
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La moneda que quemaba el bolsillo — Cuento Ilustrado</title>
+  <meta property="og:title" content="La moneda que quemaba el bolsillo" />
+  <meta property="og:description" content="Un cuento ilustrado sobre la honradez al devolver lo que no nos pertenece." />
+  <meta property="og:image" content="portada.jpeg" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #d97706;
+      --bubble-bg: #e0f2fe;
+      --bubble-border: #38bdf8;
+      --card-bg: rgba(255, 255, 255, 0.92);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Segoe UI', serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.6s ease;
+    }
+    .book-layout { display: flex; min-height: 100vh; width: 100%; }
+    .story-column {
+      width: 46%;
+      padding: 1.4rem 2.2rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    /* El título ya NO flota, se queda arriba */
+    .story-header {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 1.1rem 1.4rem;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(217, 119, 6, 0.12);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+    .story-header h1 { font-size: 1.55rem; line-height: 1.2; }
+
+    /* Solo esta barrita delgada flota al bajar */
+    .controls-bar {
+      position: sticky;
+      top: 0.5rem;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 0.75rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: nowrap;
+    }
+    .btn {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 0.42rem 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: rgba(15, 23, 42, 0.08); color: var(--text-main); }
+    .status-pill {
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .scenes-list { display: flex; flex-direction: column; gap: 1rem; }
+    .read-para {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 1.15rem 1.35rem;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      line-height: 1.7;
+      font-size: 1.06rem;
+      scroll-margin-top: 80px;
+    }
+    .read-para.reading-active {
+      background: var(--bubble-bg);
+      border-color: var(--bubble-border);
+      color: #0f172a;
+    }
+    .scene-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+    .moral-box {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--accent);
+      background: rgba(254, 243, 199, 0.72);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: #78350f;
+    }
+    .moral-box strong {
+      font-style: normal;
+      display: block;
+      margin-bottom: 0.25rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+    .art-stage {
+      width: 54%;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .art-frame {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: 86vh;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.22);
+      background: #1e1b18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .art-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .art-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media (max-width: 900px) {
+      .book-layout { flex-direction: column-reverse; }
+      .art-stage { width: 100%; height: 46vh; padding: 0.65rem; background: var(--bg-grad); z-index: 20; }
+      .art-frame { height: 100%; border-radius: 16px; }
+      .story-column { width: 100%; padding: 1rem 1rem 3rem; }
+      .controls-bar { top: 46vh; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="book-layout">
+    <main class="story-column">
+      <header class="story-header">
+        <span class="badge">Virtud: Honradez</span>
+        <h1>La moneda que quemaba el bolsillo</h1>
+      </header>
+
+      <div class="controls-bar">
+        <button id="btnPlayAll" class="btn btn-primary" type="button">▶ Play</button>
+        <button id="btnPause" class="btn btn-secondary" type="button">⏸ Pausa</button>
+        <button id="btnPrev" class="btn btn-secondary" type="button">◀ Ant</button>
+        <button id="btnNext" class="btn btn-secondary" type="button">Sig ▶</button>
+        <span id="audioStatus" class="status-pill">1 / 8</span>
+      </div>
+
+      <section class="scenes-list">
+        <article class="read-para reading-active" data-scene="1" data-actor="Narrador" data-bg="linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)" data-accent="#d97706">
+          <div class="scene-meta"><span>Escena 1</span><span>Narrador</span></div>
+          <p>Aquella tarde de sábado olía a pan recién horneado en la esquina del barrio. Tomás salió de la panadería de Doña Clara apretando su bolsa tibia de rosquillas y, justo al cruzar la puerta, algo brilló entre las baldosas de la acera: una moneda dorada, grande y reluciente, que parecía sonreírle desde el suelo.</p>
+        </article>
+
+        <article class="read-para" data-scene="2" data-actor="Niño (Tomás)" data-bg="linear-gradient(135deg, #fefce8 0%, #fef08a 100%)" data-accent="#ca8a04">
+          <div class="scene-meta"><span>Escena 2</span><span>Niño (Tomás)</span></div>
+          <p>—¡Es mía! ¡Qué suerte tuve hoy! —susurró Tomás con los ojos iluminados, levantando la moneda rápidamente y guardándola en el fondo de su bolsillo—. Con esto podré comprarme ese trompo de madera pintado que tanto he mirado en la vitrina.</p>
+        </article>
+
+        <article class="read-para" data-scene="3" data-actor="Narrador" data-bg="linear-gradient(135deg, #fff1f2 0%, #fed7aa 100%)" data-accent="#ea580c">
+          <div class="scene-meta"><span>Escena 3</span><span>Narrador</span></div>
+          <p>Pero apenas dio tres pasos calle abajo, algo extraño empezó a suceder. La moneda no pesaba casi nada, y sin embargo parecía volverse tan pesada como una piedra y tan caliente como una brasa. Cada vez que chocaba contra su pierna, a Tomás le daba un pequeño brinco en el pecho.</p>
+        </article>
+
+        <article class="read-para" data-scene="4" data-actor="Anciano (Don Mateo)" data-bg="linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%)" data-accent="#475569">
+          <div class="scene-meta"><span>Escena 4</span><span>Anciano (Don Mateo)</span></div>
+          <p>De pronto, Tomás escuchó unos pasos lentos detrás de él. Era Don Mateo, el abuelito del barrio, que regresaba despacio con la mirada pegada al suelo y las manos buscando con apuro en los bolsillos de su suéter. —¿Dónde se habrá caído? —murmuró con voz triste—. Era la moneda para comprar la leche y el pan de la cena...</p>
+        </article>
+
+        <article class="read-para" data-scene="5" data-actor="Narrador" data-bg="linear-gradient(135deg, #ecfdf5 0%, #fef3c7 100%)" data-accent="#059669">
+          <div class="scene-meta"><span>Escena 5</span><span>Narrador</span></div>
+          <p>Tomás se quedó quieto bajo la sombra del árbol de mangos. Miró hacia la juguetería que brillaba al final de la cuadra y luego miró las manos temblorosas de Don Mateo. En ese instante sintió que la moneda le quemaba el bolsillo más fuerte que nunca, pero ya sabía exactamente qué hacer para apagar ese fuego.</p>
+        </article>
+
+        <article class="read-para" data-scene="6" data-actor="Niño (Tomás)" data-bg="linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)" data-accent="#2563eb">
+          <div class="scene-meta"><span>Escena 6</span><span>Niño (Tomás)</span></div>
+          <p>Respiró hondo, dio media vuelta y corrió hacia el anciano con la palma abierta. —¡Don Mateo, espere! —exclamó con voz clara y sincera—. Se le cayó esta moneda frente a la panadería. La encontré en la acera y es suya.</p>
+        </article>
+
+        <article class="read-para" data-scene="7" data-actor="Anciano (Don Mateo)" data-bg="linear-gradient(135deg, #fefce8 0%, #fde68a 100%)" data-accent="#b45309">
+          <div class="scene-meta"><span>Escena 7</span><span>Anciano (Don Mateo)</span></div>
+          <p>El rostro cansado de Don Mateo se iluminó como si hubiera salido el sol de golpe. Tomó la moneda con gratitud y apoyó una mano cariñosa sobre el hombro del niño. —Gracias, muchacho valiente —le dijo con una sonrisa profunda—. Hoy devolviste mucho más que una moneda: demostraste que llevas un tesoro mucho más grande en el corazón.</p>
+        </article>
+
+        <article class="read-para" data-scene="8" data-actor="Narrador" data-bg="linear-gradient(135deg, #fdf2f8 0%, #ffedd5 100%)" data-accent="#c2410c">
+          <div class="scene-meta"><span>Escena 8</span><span>Narrador</span></div>
+          <p>Tomás caminó de regreso a casa con el bolsillo vacío, pero tan liviano que sentía que podía volar. Aunque no compró el trompo aquel día, descubrió que la paz de haber hecho lo correcto brillaba mil veces más que cualquier moneda dorada.</p>
+          <div class="moral-box">
+            <strong>Moraleja</strong>
+            La verdadera honradez se demuestra cuando nadie nos ve; devolver lo que no nos pertenece vacía las manos, pero llena el corazón de paz y dignidad.
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <aside class="art-stage">
+      <div class="art-frame">
+        <img id="sceneImage" src="escena1.jpeg" alt="Ilustración de la escena" />
+        <div class="art-caption">
+          <span id="captionScene">Escena 1 — Narrador</span>
+          <span id="captionFile">escena1.jpeg</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <audio id="voicePlayer" preload="auto"></audio>
+
+  <script>
+    const paras = Array.from(document.querySelectorAll('.read-para'));
+    const totalScenes = paras.length;
+    const sceneImg = document.getElementById('sceneImage');
+    const captionScene = document.getElementById('captionScene');
+    const captionFile = document.getElementById('captionFile');
+    const audioStatus = document.getElementById('audioStatus');
+    const voicePlayer = document.getElementById('voicePlayer');
+
+    let currentIndex = 0;
+    let isPlayingSequence = false;
+
+    function loadSceneImage(sceneNum) {
+      const candidates = [`escena${sceneNum}.jpeg`, `escena${sceneNum}.jpg`, `escena${sceneNum}.png`];
+      let i = 0;
+      function tryNext() {
+        if (i >= candidates.length) {
+          captionFile.textContent = `Falta escena${sceneNum}.jpeg`;
+          return;
+        }
+        const path = candidates[i++];
+        const probe = new Image();
+        probe.onload = () => { sceneImg.src = path; captionFile.textContent = path; };
+        probe.onerror = tryNext;
+        probe.src = path;
+      }
+      tryNext();
+    }
+
+    function playSceneAudio(sceneNum) {
+      const candidates = [`audio/p${sceneNum}.mp3`, `audio/p${sceneNum}.wav`];
+      let i = 0;
+      function tryAudio() {
+        if (i >= candidates.length) {
+          audioStatus.textContent = `${sceneNum} / ${totalScenes} (sin audio)`;
+          isPlayingSequence = false;
+          return;
+        }
+        voicePlayer.src = candidates[i++];
+        
+        voicePlayer.play()
+          .then(() => { audioStatus.textContent = `▶ ${sceneNum} / ${totalScenes}`; })
+          .catch(tryAudio);
+      }
+      tryAudio();
+    }
+
+    function activateScene(index, playAudio = false) {
+      if (index < 0 || index >= totalScenes) return;
+      currentIndex = index;
+      paras.forEach((p, idx) => p.classList.toggle('reading-active', idx === index));
+
+      const active = paras[index];
+      const sceneNum = active.dataset.scene;
+      document.documentElement.style.setProperty('--bg-grad', active.dataset.bg);
+      document.documentElement.style.setProperty('--accent', active.dataset.accent);
+
+      captionScene.textContent = `Escena ${sceneNum} — ${active.dataset.actor}`;
+      audioStatus.textContent = `${sceneNum} / ${totalScenes}`;
+      loadSceneImage(sceneNum);
+      active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      if (playAudio) playSceneAudio(sceneNum);
+    }
+
+    paras.forEach((p, idx) => p.addEventListener('click', () => {
+      isPlayingSequence = false;
+      voicePlayer.pause();
+      activateScene(idx, true);
+    }));
+
+    document.getElementById('btnPlayAll').addEventListener('click', () => {
+      isPlayingSequence = true;
+      activateScene(currentIndex, true);
+    });
+    document.getElementById('btnPause').addEventListener('click', () => {
+      isPlayingSequence = false;
+      voicePlayer.pause();
+      audioStatus.textContent = `⏸ ${currentIndex + 1} / ${totalScenes}`;
+    });
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (currentIndex > 0) activateScene(currentIndex - 1, isPlayingSequence);
+    });
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (currentIndex < totalScenes - 1) activateScene(currentIndex + 1, isPlayingSequence);
+    });
+    voicePlayer.addEventListener('ended', () => {
+      if (isPlayingSequence && currentIndex < totalScenes - 1) activateScene(currentIndex + 1, true);
+      else isPlayingSequence = false;
+    });
+
+    activateScene(0, false);
+  </script>
+<!-- BOTON-VOLVER-LIBRO --><a href="../index.html" id="btn-volver-indice" style="position:fixed;top:14px;left:14px;z-index:99999;background:rgba(15,23,42,0.82);color:#f8fafc;text-decoration:none;padding:8px 14px;border-radius:999px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 12px rgba(0,0,0,0.25);">&#8592; Índice</a>
+</body>
+</html>

@@ -1,0 +1,58 @@
+[
+  {
+    "escena": 1,
+    "imagen": "escena1.jpg",
+    "actor": "Narrador",
+    "texto": "Aquella tarde de sábado olía a pan recién horneado en la esquina del barrio. Tomás salió de la panadería de Doña Clara apretando su bolsa tibia de rosquillas y, justo al cruzar la puerta, algo brilló entre las baldosas de la acera: una moneda dorada, grande y reluciente, que parecía sonreírle desde el suelo.",
+    "audio_salida": "audio/p1.wav"
+  },
+  {
+    "escena": 2,
+    "imagen": "escena2.jpg",
+    "actor": "Niño",
+    "texto": "¡Es mía! ¡Qué suerte tuve hoy! Con esto podré comprarme ese trompo de madera pintado que tanto he mirado en la vitrina.",
+    "audio_salida": "audio/p2.wav"
+  },
+  {
+    "escena": 3,
+    "imagen": "escena3.jpg",
+    "actor": "Narrador",
+    "texto": "Pero apenas dio tres pasos calle abajo, algo extraño empezó a suceder. La moneda no pesaba casi nada, y sin embargo parecía volverse tan pesada como una piedra y tan caliente como una brasa. Cada vez que chocaba contra su pierna, a Tomás le daba un pequeño brinco en el pecho.",
+    "audio_salida": "audio/p3.wav"
+  },
+  {
+    "escena": 4,
+    "imagen": "escena4.jpg",
+    "actor": "Anciano",
+    "texto": "¿Dónde se habrá caído? Era la moneda para comprar la leche y el pan de la cena...",
+    "audio_salida": "audio/p4.wav"
+  },
+  {
+    "escena": 5,
+    "imagen": "escena5.jpg",
+    "actor": "Narrador",
+    "texto": "Tomás se quedó quieto bajo la sombra del árbol de mangos. Miró hacia la juguetería que brillaba al final de la cuadra y luego miró las manos temblorosas de Don Mateo. En ese instante sintió que la moneda le quemaba el bolsillo más fuerte que nunca, pero ya sabía exactamente qué hacer para apagar ese fuego.",
+    "audio_salida": "audio/p5.wav"
+  },
+  {
+    "escena": 6,
+    "imagen": "escena6.jpg",
+    "actor": "Niño",
+    "texto": "¡Don Mateo, espere! Se le cayó esta moneda frente a la panadería. La encontré en la acera y es suya.",
+    "audio_salida": "audio/p6.wav"
+  },
+  {
+    "escena": 7,
+    "imagen": "escena7.jpg",
+    "actor": "Anciano",
+    "texto": "Gracias, muchacho valiente. Hoy devolviste mucho más que una moneda: demostraste que llevas un tesoro mucho más grande en el corazón.",
+    "audio_salida": "audio/p7.wav"
+  },
+  {
+    "escena": 8,
+    "imagen": "escena8.jpg",
+    "actor": "Narrador",
+    "texto": "Tomás caminó de regreso a casa con el bolsillo vacío, pero tan liviano que sentía que podía volar. Aunque no compró el trompo aquel día, descubrió que la paz de haber hecho lo correcto brillaba mil veces más que cualquier moneda dorada. Moraleja: La verdadera honradez se demuestra cuando nadie nos ve; devolver lo que no nos pertenece vacía las manos, pero llena el corazón de paz y dignidad.",
+    "audio_salida": "audio/p8.wav"
+  }
+]

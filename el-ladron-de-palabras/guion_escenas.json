@@ -1,0 +1,62 @@
+﻿[
+  {
+    "escena": 0,
+    "imagen": "portada",
+    "turnos": [
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-6%", "pitch": "-2Hz", "texto": "El ladrón de palabras. Aprender a escuchar sin interrumpir. Un cuento ilustrado por el Licenciado Carlos Olivas, Rector de la Academia de Ajedrez Mentes Insignes, y su escudero amigo, Gemini IA." }
+    ]
+  },
+  {
+    "escena": 1,
+    "imagen": "escena1",
+    "turnos": [
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-4%", "pitch": "-2Hz", "texto": "En el patio soleado de la escuela, Tomás siempre hablaba sin parar. Cada vez que alguien empezaba a contar algo, él se adelantaba con una historia más grande, robándoles la palabra antes de que pudieran terminar su primera frase." }
+    ]
+  },
+  {
+    "escena": 2,
+    "imagen": "escena2",
+    "turnos": [
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-4%", "pitch": "-2Hz", "texto": "Una tarde, Lucía se acercó emocionada con una cajita de madera en las manos." },
+      { "actor": "Lucia", "voz": "es-MX-DaliaNeural", "rate": "+2%", "pitch": "+8Hz", "texto": "¡Tomás, encontré un escarabajo brillante en el jardín y...!" },
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-2%", "pitch": "-2Hz", "texto": "Pero Tomás la interrumpió de golpe:" },
+      { "actor": "Tomas", "voz": "es-MX-JorgeNeural", "rate": "+8%", "pitch": "+12Hz", "texto": "¡Yo vi uno diez veces más grande el verano pasado, era dorado y volaba rapidísimo!" },
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-6%", "pitch": "-2Hz", "texto": "Lucía bajó la mirada, cerró su cajita y se alejó en silencio." }
+    ]
+  },
+  {
+    "escena": 3,
+    "imagen": "escena3",
+    "turnos": [
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-4%", "pitch": "-2Hz", "texto": "Al llegar a casa, Tomás le contó al abuelo Mateo que sus amigos ya casi no querían conversar con él. El abuelo, que tallaba una pequeña flauta de madera en el porche, sonrió con ternura y le dijo:" },
+      { "actor": "Abuelo", "voz": "es-ES-AlvaroNeural", "rate": "-12%", "pitch": "-10Hz", "texto": "A veces, sin darnos cuenta, nos convertimos en ladrones de palabras. Cuando interrumpimos, le quitamos al otro el regalo que quería compartirnos." }
+    ]
+  },
+  {
+    "escena": 4,
+    "imagen": "escena4",
+    "turnos": [
+      { "actor": "Tomas", "voz": "es-MX-JorgeNeural", "rate": "+2%", "pitch": "+12Hz", "texto": "¿Y cómo dejo de ser un ladrón de palabras, abuelo?" },
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-4%", "pitch": "-2Hz", "texto": "Preguntó Tomás, pensativo. El abuelo le entregó una pequeña piedra lisa y cálida:" },
+      { "actor": "Abuelo", "voz": "es-ES-AlvaroNeural", "rate": "-12%", "pitch": "-10Hz", "texto": "Mañana, guarda esta piedra en tu bolsillo. Cada vez que alguien hable, tócala en silencio hasta que termine su última palabra. Escuchar es abrir una puerta para que el otro entre." }
+    ]
+  },
+  {
+    "escena": 5,
+    "imagen": "escena5",
+    "turnos": [
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-4%", "pitch": "-2Hz", "texto": "Al día siguiente, en el recreo, Tomás buscó a Lucía bajo el árbol de mango. Ella dudó un segundo, pero al ver que Tomás apretaba suavemente su bolsillo y la miraba con atención, abrió su cajita y le mostró el pequeño escarabajo verde esmeralda. Tomás no interrumpió ni una sola vez; solo sonrió y preguntó:" },
+      { "actor": "Tomas", "voz": "es-MX-JorgeNeural", "rate": "+0%", "pitch": "+10Hz", "texto": "¿Y dónde lo encontraste?" }
+    ]
+  },
+  {
+    "escena": 6,
+    "imagen": "escena6",
+    "turnos": [
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-4%", "pitch": "-2Hz", "texto": "Lucía habló con los ojos iluminados durante todo el recreo, y Tomás descubrió algo maravilloso: escuchar historias ajenas era tan emocionante como contar las propias. Desde aquel día, Tomás dejó de robar palabras y se convirtió en el mejor guardián de conversaciones de toda la escuela." },
+      { "actor": "Narrador", "voz": "es-NI-FedericoNeural", "rate": "-8%", "pitch": "-3Hz", "texto": "Moraleja: Saber escuchar sin interrumpir es un regalo de respeto; cuando le damos espacio a la voz de los demás, descubrimos mundos nuevos y construimos amistades verdaderas." }
+    ]
+  }
+]
+
+

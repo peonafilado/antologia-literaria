@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El ladrón de palabras — Cuento Ilustrado</title>
+  <meta property="og:title" content="El ladrón de palabras" />
+  <meta property="og:description" content="Un cuento ilustrado sobre aprender a escuchar sin interrumpir. Por Lic. Carlos Olivas — Rector, Academia de Ajedrez Mentes Insignes, y su escudero amigo, Gemini IA." />
+  <meta property="og:image" content="portada.jpeg" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      --text-color: #1f2937;
+      --accent-color: #b45309;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--bg-grad);
+      color: var(--text-color);
+      transition: background 0.7s ease, color 0.5s ease;
+      min-height: 100vh;
+    }
+    .book-layout {
+      display: flex;
+      max-width: 1400px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+    .text-column {
+      width: 46%;
+      padding: 1.5rem 2rem 5rem;
+    }
+    .story-header {
+      margin-bottom: 1rem;
+      padding: 1.25rem 1.4rem;
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+    .story-header h1 {
+      font-size: 1.85rem;
+      color: var(--accent-color);
+      margin-bottom: 0.3rem;
+    }
+    .story-header p {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+    .story-credits {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(180, 83, 9, 0.18);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #4b5563;
+    }
+    .story-credits strong {
+      color: var(--accent-color);
+    }
+    .controls-bar {
+      position: sticky;
+      top: 0.5rem;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      margin-bottom: 1.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .controls-bar button {
+      border: none;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .controls-bar button:hover { background: #e5e7eb; }
+    .controls-bar button.primary {
+      background: #d97706;
+      color: #ffffff;
+    }
+    .controls-bar button.primary:hover { background: #b45309; }
+    .scene-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #4b5563;
+      padding: 0 0.4rem;
+    }
+    .read-para {
+      scroll-margin-top: 80px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border-left: 4px solid transparent;
+      line-height: 1.75;
+      font-size: 1.12rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .read-para.active {
+      border-left-color: var(--accent-color);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+      transform: translateX(4px);
+    }
+    .read-para .scene-badge {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-color);
+      margin-bottom: 0.45rem;
+    }
+    .dialogue {
+      display: block;
+      margin: 0.55rem 0;
+      padding-left: 0.85rem;
+      border-left: 2px solid rgba(180, 83, 9, 0.35);
+      font-style: italic;
+    }
+    .moral-box {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(217, 119, 6, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .moral-box strong { color: var(--accent-color); }
+    .footer-credits {
+      margin-top: 1.5rem;
+      padding: 1.1rem 1.4rem;
+      border-radius: 16px;
+      background: var(--card-bg);
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #4b5563;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .footer-credits strong { color: var(--accent-color); }
+    .art-stage {
+      width: 54%;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .art-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(17, 24, 39, 0.06);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+    .art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      transition: opacity 0.35s ease;
+    }
+    @media (max-width: 900px) {
+      .book-layout { flex-direction: column-reverse; }
+      .art-stage {
+        width: 100%;
+        height: 46vh;
+        position: sticky;
+        top: 0;
+        z-index: 25;
+        padding: 0.65rem;
+        background: rgba(255, 251, 235, 0.92);
+        backdrop-filter: blur(8px);
+      }
+      .text-column { width: 100%; padding: 1rem 1rem 4rem; }
+      .controls-bar { top: calc(46vh + 0.35rem); }
+      .read-para { scroll-margin-top: calc(46vh + 68px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="book-layout">
+    <main class="text-column">
+      <header class="story-header">
+        <h1>El ladrón de palabras</h1>
+        <p>Gesto positivo: Saber escuchar sin interrumpir ni monopolizar la conversación</p>
+        <div class="story-credits">
+          <strong>Créditos:</strong> Lic. Carlos Olivas — Rector, Academia de Ajedrez Mentes Insignes<br />
+          y su escudero amigo, Gemini IA
+        </div>
+      </header>
+
+      <nav class="controls-bar" aria-label="Controles de narración">
+        <div style="display:flex; gap:0.35rem;">
+          <button id="btnPlay" class="primary" title="Reproducir cuento">▶ Play</button>
+          <button id="btnPause" title="Pausar narración">⏸ Pausa</button>
+        </div>
+        <span id="sceneCounter" class="scene-counter">Escena 1 / 6</span>
+        <div style="display:flex; gap:0.35rem;">
+          <button id="btnPrev" title="Escena anterior">◀ Ant</button>
+          <button id="btnNext" title="Siguiente escena">Sig ▶</button>
+        </div>
+      </nav>
+
+      <article class="read-para active" data-scene="1" data-bg="linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)" data-text="#1f2937" data-accent="#b45309">
+        <span class="scene-badge">Escena 1</span>
+        <p>En el patio soleado de la escuela, Tomás siempre hablaba sin parar. Cada vez que alguien empezaba a contar algo, él se adelantaba con una historia más grande, robándoles la palabra antes de que pudieran terminar su primera frase.</p>
+      </article>
+
+      <article class="read-para" data-scene="2" data-bg="linear-gradient(135deg, #fefce8 0%, #fde68a 100%)" data-text="#1f2937" data-accent="#b45309">
+        <span class="scene-badge">Escena 2</span>
+        <p>Una tarde, Lucía se acercó emocionada con una cajita de madera en las manos.</p>
+        <span class="dialogue">—¡Tomás, encontré un escarabajo brillante en el jardín y...!</span>
+        <p>Pero Tomás la interrumpió de golpe:</p>
+        <span class="dialogue">—¡Yo vi uno diez veces más grande el verano pasado, era dorado y volaba rapidísimo!</span>
+        <p>Lucía bajó la mirada, cerró su cajita y se alejó en silencio.</p>
+      </article>
+
+      <article class="read-para" data-scene="3" data-bg="linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%)" data-text="#1f2937" data-accent="#9a3412">
+        <span class="scene-badge">Escena 3</span>
+        <p>Al llegar a casa, Tomás le contó al abuelo Mateo que sus amigos ya casi no querían conversar con él. El abuelo, que tallaba una pequeña flauta de madera en el porche, sonrió con ternura y le dijo:</p>
+        <span class="dialogue">—A veces, sin darnos cuenta, nos convertimos en ladrones de palabras. Cuando interrumpimos, le quitamos al otro el regalo que quería compartirnos.</span>
+      </article>
+
+      <article class="read-para" data-scene="4" data-bg="linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%)" data-text="#1f2937" data-accent="#92400e">
+        <span class="scene-badge">Escena 4</span>
+        <span class="dialogue">—¿Y cómo dejo de ser un ladrón de palabras, abuelo?</span>
+        <p>Preguntó Tomás, pensativo. El abuelo le entregó una pequeña piedra lisa y cálida:</p>
+        <span class="dialogue">—Mañana, guarda esta piedra en tu bolsillo. Cada vez que alguien hable, tócala en silencio hasta que termine su última palabra. Escuchar es abrir una puerta para que el otro entre.</span>
+      </article>
+
+      <article class="read-para" data-scene="5" data-bg="linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)" data-text="#1f2937" data-accent="#047857">
+        <span class="scene-badge">Escena 5</span>
+        <p>Al día siguiente, en el recreo, Tomás buscó a Lucía bajo el árbol de mango. Ella dudó un segundo, pero al ver que Tomás apretaba suavemente su bolsillo y la miraba con atención, abrió su cajita y le mostró el pequeño escarabajo verde esmeralda. Tomás no interrumpió ni una sola vez; solo sonrió y preguntó:</p>
+        <span class="dialogue">—¿Y dónde lo encontraste?</span>
+      </article>
+
+      <article class="read-para" data-scene="6" data-bg="linear-gradient(135deg, #f0fdf4 0%, #bbf7d0 100%)" data-text="#1f2937" data-accent="#15803d">
+        <span class="scene-badge">Escena 6</span>
+        <p>Lucía habló con los ojos iluminados durante todo el recreo, y Tomás descubrió algo maravilloso: escuchar historias ajenas era tan emocionante como contar las propias. Desde aquel día, Tomás dejó de robar palabras y se convirtió en el mejor guardián de conversaciones de toda la escuela.</p>
+        <div class="moral-box">
+          <strong>Moraleja:</strong> Saber escuchar sin interrumpir es un regalo de respeto; cuando le damos espacio a la voz de los demás, descubrimos mundos nuevos y construimos amistades verdaderas.
+        </div>
+      </article>
+
+      <footer class="footer-credits">
+        <strong>El ladrón de palabras</strong><br />
+        Lic. Carlos Olivas — Rector, Academia de Ajedrez Mentes Insignes<br />
+        y su escudero amigo, Gemini IA
+      </footer>
+    </main>
+
+    <aside class="art-stage">
+      <div class="art-frame">
+        <img id="sceneImage" src="escena1.jpeg" alt="Ilustración de la escena actual" />
+      </div>
+    </aside>
+  </div>
+
+  <audio id="voicePlayer" preload="auto"></audio>
+
+  <script>
+    const paras = Array.from(document.querySelectorAll('.read-para'));
+    const sceneImg = document.getElementById('sceneImage');
+    const sceneCounter = document.getElementById('sceneCounter');
+    const voicePlayer = document.getElementById('voicePlayer');
+    const totalScenes = paras.length;
+
+    let currentScene = 1;
+    let isPlayingSequence = false;
+
+    function loadSceneImage(num) {
+      const exts = ['jpeg', 'jpg', 'png'];
+      let idx = 0;
+      sceneImg.style.opacity = '0.25';
+      function tryNext() {
+        if (idx >= exts.length) return;
+        const candidate = `escena${num}.${exts[idx++]}`;
+        const probe = new Image();
+        probe.onload = () => {
+          sceneImg.src = candidate;
+          sceneImg.style.opacity = '1';
+        };
+        probe.onerror = tryNext;
+        probe.src = candidate;
+      }
+      tryNext();
+    }
+
+    function activateScene(num, shouldScroll = true) {
+      currentScene = Math.max(1, Math.min(totalScenes, num));
+      paras.forEach(p => {
+        const isCurrent = Number(p.dataset.scene) === currentScene;
+        p.classList.toggle('active', isCurrent);
+        if (isCurrent) {
+          document.documentElement.style.setProperty('--bg-grad', p.dataset.bg);
+          document.documentElement.style.setProperty('--text-color', p.dataset.text);
+          document.documentElement.style.setProperty('--accent-color', p.dataset.accent);
+          if (shouldScroll) {
+            p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+      sceneCounter.textContent = `Escena ${currentScene} / ${totalScenes}`;
+      loadSceneImage(currentScene);
+    }
+
+    function playSceneAudio(num) {
+      const mp3Url = `audio/p${num}.mp3`;
+      const wavUrl = `audio/p${num}.wav`;
+      voicePlayer.onerror = () => {
+        if (voicePlayer.src.endsWith('.mp3')) {
+          voicePlayer.onerror = null;
+          voicePlayer.src = wavUrl;
+          voicePlayer.play().catch(() => {});
+        }
+      };
+      voicePlayer.src = mp3Url;
+      voicePlayer.play().catch(() => {});
+    }
+
+    voicePlayer.addEventListener('ended', () => {
+      if (isPlayingSequence && currentScene < totalScenes) {
+        activateScene(currentScene + 1, true);
+        playSceneAudio(currentScene);
+      } else {
+        isPlayingSequence = false;
+      }
+    });
+
+    document.getElementById('btnPlay').addEventListener('click', () => {
+      isPlayingSequence = true;
+      activateScene(currentScene, true);
+      playSceneAudio(currentScene);
+    });
+
+    document.getElementById('btnPause').addEventListener('click', () => {
+      isPlayingSequence = false;
+      voicePlayer.pause();
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      activateScene(currentScene - 1, true);
+      if (isPlayingSequence) playSceneAudio(currentScene);
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      activateScene(currentScene + 1, true);
+      if (isPlayingSequence) playSceneAudio(currentScene);
+    });
+
+    paras.forEach(p => {
+      p.addEventListener('click', () => {
+        activateScene(Number(p.dataset.scene), false);
+        if (isPlayingSequence) playSceneAudio(currentScene);
+      });
+    });
+
+    activateScene(1, false);
+  </script>
+<!-- BOTON-VOLVER-LIBRO --><a href="../index.html" id="btn-volver-indice" style="position:fixed;top:14px;left:14px;z-index:99999;background:rgba(15,23,42,0.82);color:#f8fafc;text-decoration:none;padding:8px 14px;border-radius:999px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:600;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 12px rgba(0,0,0,0.25);">&#8592; Índice</a>
+</body>
+</html>

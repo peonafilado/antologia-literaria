@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La colmena de los huérfanos con corona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #d9c4d8;
+      --sky-mid: #f2cfa8;
+      --sky-bot: #f9e3b4;
+      --accent-color: #8f4e06;
+      --text-color: #1e1812;
+      --bubble-bg: rgba(224, 242, 254, 0.78);
+      --bubble-border: #0284c7;
+      --hover-bg: rgba(255, 255, 255, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Lora', Georgia, serif;
+      color: var(--text-color);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      transition: color 1s ease;
+    }
+    .sky-backdrop {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 46%;
+      z-index: 0;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      transition: background 1.3s ease;
+    }
+    .art-stage {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: 54%;
+      z-index: 1;
+      background: #141824;
+      overflow: hidden;
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.16);
+    }
+    .art-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 1.1s ease-in-out, transform 6s ease-out;
+    }
+    .art-slide.active { opacity: 1; transform: scale(1); }
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 46%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 26px;
+      background: rgba(255, 252, 246, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .scene-nav { display: flex; align-items: center; gap: 6px; }
+    .scene-nav span {
+      font-size: 0.78rem; font-weight: 700; color: var(--accent-color);
+      margin-right: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .scene-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--accent-color);
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--accent-color); font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; transition: all 0.3s ease;
+    }
+    .scene-btn.active, .scene-btn:hover { background: var(--accent-color); color: #fff; }
+    .btn-voice {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-color); color: #fffdf9; border: none;
+      padding: 8px 18px; border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+    .story-column {
+      position: relative; z-index: 10; width: 46%;
+      padding: 94px 38px 160px 42px;
+    }
+    .book-header { margin-bottom: 24px; padding: 0 16px; }
+    .book-header h1 {
+      font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+      line-height: 1.24; font-weight: 600; color: var(--text-color);
+    }
+    .scene-block { margin-bottom: 10vh; scroll-margin-top: 90px; }
+    .scene-block:last-child { margin-bottom: 8vh; }
+    .read-para {
+      font-size: 1.32rem; line-height: 1.9; margin-bottom: 18px;
+      padding: 14px 18px; border-radius: 16px; border-left: 4px solid transparent;
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+    .read-para:hover { background: var(--hover-bg); }
+    .read-para.reading-active {
+      background: var(--bubble-bg);
+      border-left: 4px solid var(--bubble-border);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.15);
+      transform: translateX(4px);
+    }
+    .drop-cap::first-letter {
+      float: left; font-size: 3.8rem; line-height: 0.84;
+      padding-right: 12px; padding-top: 5px; font-weight: 600;
+      color: var(--accent-color);
+    }
+    .moral-box {
+      margin-top: 24px; padding: 16px 20px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.16);
+      border-left: 4px solid var(--accent-color);
+    }
+    .moral-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.84rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent-color); margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-backdrop" id="skyBackdrop"></div>
+  <div class="art-stage">
+    <img class="art-slide active" id="bg-1" src="escena1.jpg" alt="Escena 1" />
+    <img class="art-slide" id="bg-2" src="escena2.jpg" alt="Escena 2" />
+    <img class="art-slide" id="bg-3" src="escena3.jpg" alt="Escena 3" />
+    <img class="art-slide" id="bg-4" src="escena4.jpg" alt="Escena 4" />
+    <img class="art-slide" id="bg-5" src="escena5.jpg" alt="Escena 5" />
+  </div>
+
+  <header class="top-bar">
+    <div class="scene-nav">
+      <span>Escenas:</span>
+      <button class="scene-btn active" id="btn-1" onclick="goToScene(1)">1</button>
+      <button class="scene-btn" id="btn-2" onclick="goToScene(2)">2</button>
+      <button class="scene-btn" id="btn-3" onclick="goToScene(3)">3</button>
+      <button class="scene-btn" id="btn-4" onclick="goToScene(4)">4</button>
+      <button class="scene-btn" id="btn-5" onclick="goToScene(5)">5</button>
+    </div>
+    <button class="btn-voice" onclick="toggleSpeech()">
+      <span id="playIcon">▶</span>
+      <span id="playLabel">Escuchar cuento</span>
+    </button>
+  </header>
+
+  <main class="story-column" id="storyText">
+    <header class="book-header">
+      <h1>La colmena de los huérfanos con corona</h1>
+    </header>
+
+    <article class="scene-block" id="sec-1" data-scene="1"
+      data-top="#d9c4d8" data-mid="#f2cfa8" data-bot="#f9e3b4"
+      data-accent="#8f4e06" data-text="#1e1812"
+      data-bubble="rgba(224, 242, 254, 0.78)" data-border="#0284c7">
+      <p class="read-para drop-cap" data-scene="1">En el corazón de un valle floreciente vivía una vasta y bulliciosa comunidad de abejas obreras. Era una colmena magnífica, construida con celdas de oro viejo y protegida por los muros que las abejas reinas y los zánganos consagrados —las abejas de túnica oscura y las abejas de velo blanco— habían levantado con sudor y sacrificio durante generaciones.</p>
+      <p class="read-para" data-scene="1">Las abejas obreras laicas pasaban los días volando de flor en flor. Se regocijaban con el néctar dulce, competían por ver quién recolectaba el polen más vistoso, libaban sin descanso y se entretenían danzando al ritmo del viento, disfrutando de los atardeceres dorados.</p>
+      <p class="read-para" data-scene="1">—Para eso se hizo el verano —decían entre risas mientras libaban la mejor miel—. El cuidado de la colmena, la defensa de los panales contra la polilla y la transmisión del secreto del buen vuelo son cosas que corresponden exclusivamente a las abejas consagradas. Para eso llevan el hábito y el velo. Nosotros somos libres; hemos venido a disfrutar del jardín, no a cargar con el peso del reino.</p>
+    </article>
+
+    <article class="scene-block" id="sec-2" data-scene="2"
+      data-top="#c5cdd8" data-mid="#e3dcd0" data-bot="#ede5d5"
+      data-accent="#6e5030" data-text="#211b15"
+      data-bubble="rgba(224, 242, 254, 0.78)" data-border="#0284c7">
+      <p class="read-para" data-scene="2">Cada vez que una tormenta amenazaba con destruir los flancos de la colmena, o cuando una abeja joven caía herida por el frío en los caminos polvorientos, las abejas laicas miraban hacia otro lado, sacudían las alas con desdén y zumbaban hacia el prado vecino: «Que lo resuelvan las hermanas o el viejo sacerdote; para eso les pagan con nuestras oraciones».</p>
+    </article>
+
+    <article class="scene-block" id="sec-3" data-scene="3"
+      data-top="#bcc8d8" data-mid="#d6e0ec" data-bot="#e6eef6"
+      data-accent="#2b4c72" data-text="#17212e"
+      data-bubble="rgba(255, 255, 255, 0.72)" data-border="#2563eb">
+      <p class="read-para" data-scene="3">Un día, una pequeña abeja obrera, a la que llamaban Cicerón, se alejó demasiado del panal persiguiendo una flor exótica. Al caer la tarde, el cielo se tornó de un gris plomizo y helado. Las corrientes de aire cambiaron bruscamente. En medio de su vuelo despistado, Cicerón vio algo terrible: los muros exteriores de la colmena, carcomidos por el abandono y sin abejas que los repararan o llevaran el fuego del calor comunitario, empezaban a desmoronarse. Las abejas consagradas, ancianas y agotadas, ya no daban abasto para cubrir todas las brechas.</p>
+      <p class="read-para" data-scene="3">Y lo peor de todo: a pocos metros de allí, una nube de avispas oscuras avanzaba silenciosa para saquear los panales y apagar la luz de la colmena.</p>
+      <p class="read-para" data-scene="3">Cicerón buscó desesperadamente a su alrededor a algún sacerdote o monja que saliera a dar la cara y a detener la invasión, pero estaban muy lejos, exhaustos en el corazón del templo. En ese instante, sintió que una voz muy antigua, resonando desde lo profundo de su propia sangre, le susurraba al centro del tórax: «¿Acaso crees que esta casa es de otros? ¿Crees que la salvación del panal es un oficio ajeno?».</p>
+      <p class="read-para" data-scene="3">Cicerón recordó entonces que él no era un simple huésped de paso que venía a disfrutar del paisaje; llevaba en sus venas la misma sangre y el mismo propósito de Aquel que había fundado el jardín. Comprendió, con un estremecimiento que le recorrió todo el exoesqueleto, que lo que es de su Padre le compete personalmente. La misión no era un privilegio de clérigos, sino la prueba de fuego de su propia filiación.</p>
+    </article>
+
+    <article class="scene-block" id="sec-4" data-scene="4"
+      data-top="#dec9bc" data-mid="#f5d4b0" data-bot="#fae4c0"
+      data-accent="#9e420b" data-text="#24180f"
+      data-bubble="rgba(224, 242, 254, 0.78)" data-border="#0284c7">
+      <p class="read-para" data-scene="4">Sintiendo un peso sagrado que jamás había experimentado, Cicerón dejó de pensar en su comodidad, dio media vuelta y lanzó un zumbido de alarma tan potente que hizo temblar el prado entero. Con las pocas fuerzas que tenía, se lanzó contra la primera avispa invasora, defendiendo la puerta principal con su propia vida. Al ver su coraje insólito, miles de abejas laicas que andaban dispersas y distraídas sintieron una vergüenza luminosa. Comprendieron que el bautismo no era un boleto de entrada a un club de placer, sino un llamado de combate a las cosas del amor.</p>
+      <p class="read-para" data-scene="4">En cuestión de minutos, el enjambre entero se volcó sobre los muros. Ya no esperaron a que otros hicieran el trabajo; cada abeja obrera se convirtió en centinela, en arquitecto y en profeta.</p>
+    </article>
+
+    <article class="scene-block" id="sec-5" data-scene="5"
+      data-top="#2c3e6b" data-mid="#4a588a" data-bot="#7576a8"
+      data-accent="#fde68a" data-text="#f8fafc"
+      data-bubble="rgba(186, 230, 253, 0.24)" data-border="#7dd3fc">
+      <p class="read-para" data-scene="5">Cuando la tormenta pasó y las avispas huyeron despavoridas, la colmena seguía en pie. Cicerón, con una pequeña herida en un ala pero con el alma encendida de una alegría infinita, miró las estrellas. Comprendió que la fe no se delega, que el Evangelio no se terceriza y que nadie puede llamarse hijo de Dios si mira con indiferencia los asuntos de su Padre.</p>
+
+      <div class="moral-box">
+        <div class="moral-title">Moraleja ética</div>
+        <p class="read-para" data-scene="5">La evangelización y la defensa de la verdad no son tareas exclusivas del clero o de las almas consagradas, sino la responsabilidad inalienable de todo bautizado. Quien cree que puede pasar por la vida disfrutando de las gracias de la fe sin asumir la misión de anunciarla y defenderla, vive como un huérfano en la casa de su propio Padre. Lo que es de Dios nos compete a todos, personalmente y sin excusas.</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const scenes = document.querySelectorAll('.scene-block');
+    const slides = document.querySelectorAll('.art-slide');
+    const btns = document.querySelectorAll('.scene-btn');
+    const skyBackdrop = document.getElementById('skyBackdrop');
+    const root = document.documentElement;
+
+    function activateScene(num) {
+      const el = document.getElementById('sec-' + num);
+      if (!el) return;
+      slides.forEach(s => s.classList.remove('active'));
+      btns.forEach(b => b.classList.remove('active'));
+      const activeSlide = document.getElementById('bg-' + num);
+      const activeBtn = document.getElementById('btn-' + num);
+      if (activeSlide) activeSlide.classList.add('active');
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const top = el.getAttribute('data-top');
+      const mid = el.getAttribute('data-mid');
+      const bot = el.getAttribute('data-bot');
+      root.style.setProperty('--sky-top', top);
+      root.style.setProperty('--sky-mid', mid);
+      root.style.setProperty('--sky-bot', bot);
+      root.style.setProperty('--accent-color', el.getAttribute('data-accent'));
+      root.style.setProperty('--text-color', el.getAttribute('data-text'));
+      root.style.setProperty('--bubble-bg', el.getAttribute('data-bubble'));
+      root.style.setProperty('--bubble-border', el.getAttribute('data-border'));
+      skyBackdrop.style.background = 'linear-gradient(180deg, ' + top + ' 0%, ' + mid + ' 52%, ' + bot + ' 100%)';
+    }
+
+    function goToScene(num) {
+      activateScene(num);
+      const el = document.getElementById('sec-' + num);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !isSpeaking) {
+          activateScene(entry.target.getAttribute('data-scene'));
+        }
+      });
+    }, { rootMargin: '-25% 0px -35% 0px', threshold: 0.1 });
+
+    scenes.forEach(scene => observer.observe(scene));
+
+    let yolandaVoice = null;
+    let isSpeaking = false;
+    let currentParaIndex = 0;
+    let pauseTimer = null;
+    const paragraphs = Array.from(document.querySelectorAll('.read-para'));
+
+    function loadYolandaVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      yolandaVoice =
+        voices.find(v => v.name.includes('Yolanda')) ||
+        voices.find(v => v.lang === 'es-NI') ||
+        voices.find(v => v.lang.startsWith('es') && (v.name.includes('Natural') || v.name.includes('Online'))) ||
+        voices.find(v => v.lang.startsWith('es'));
+    }
+
+    window.speechSynthesis.onvoiceschanged = loadYolandaVoice;
+    loadYolandaVoice();
+
+    paragraphs.forEach((p, idx) => {
+      p.addEventListener('click', () => {
+        clearTimeout(pauseTimer);
+        window.speechSynthesis.cancel();
+        currentParaIndex = idx;
+        isSpeaking = true;
+        document.getElementById('playIcon').textContent = '❚❚';
+        document.getElementById('playLabel').textContent = 'Pausar cuento';
+        speakParagraph(currentParaIndex);
+      });
+    });
+
+    function clearHighlight() {
+      paragraphs.forEach(p => p.classList.remove('reading-active'));
+    }
+
+    function speakParagraph(index) {
+      if (!isSpeaking || index >= paragraphs.length) {
+        isSpeaking = false;
+        currentParaIndex = 0;
+        clearHighlight();
+        document.getElementById('playIcon').textContent = '▶';
+        document.getElementById('playLabel').textContent = 'Escuchar cuento';
+        return;
+      }
+
+      loadYolandaVoice();
+      const para = paragraphs[index];
+      clearHighlight();
+      para.classList.add('reading-active');
+
+      const sceneNum = para.getAttribute('data-scene');
+      if (sceneNum) activateScene(sceneNum);
+
+      const rect = para.getBoundingClientRect();
+      if (rect.top < 85 || rect.bottom > window.innerHeight - 90) {
+        para.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      const utterance = new SpeechSynthesisUtterance(para.innerText);
+      if (yolandaVoice) {
+        utterance.voice = yolandaVoice;
+        utterance.lang = yolandaVoice.lang;
+      } else {
+        utterance.lang = 'es-NI';
+      }
+      utterance.rate = 0.96;
+
+      utterance.onend = () => {
+        if (isSpeaking) {
+          currentParaIndex++;
+          pauseTimer = setTimeout(() => {
+            speakParagraph(currentParaIndex);
+          }, 280);
+        }
+      };
+
+      utterance.onerror = () => {
+        isSpeaking = false;
+        clearHighlight();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleSpeech() {
+      clearTimeout(pauseTimer);
+      if (isSpeaking) {
+        isSpeaking = false;
+        window.speechSynthesis.cancel();
+        clearHighlight();
+        document.getElementById('playIcon').textContent = '▶';
+        document.getElementById('playLabel').textContent = 'Continuar';
+      } else {
+        const startReading = () => {
+          loadYolandaVoice();
+          isSpeaking = true;
+          document.getElementById('playIcon').textContent = '❚❚';
+          document.getElementById('playLabel').textContent = 'Pausar cuento';
+          speakParagraph(currentParaIndex);
+        };
+        if (window.speechSynthesis.getVoices().length === 0) {
+          setTimeout(startReading, 250);
+        } else {
+          startReading();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
